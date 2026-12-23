@@ -1,6 +1,6 @@
 {
   "name": "cyberprompt",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Forges the rough prompts you type into clear ones, and lets agents tune a brief for any Claude, GPT or Gemini model.",
   "author": {
     "name": "Fredastere",

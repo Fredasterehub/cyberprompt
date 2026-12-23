@@ -29,7 +29,7 @@
   nav a{ text-decoration:none; padding:.4rem 0 }
   section.wrap{ padding-block:4.5rem }
   h2{ font-size:clamp(1.4rem,3.4vw,1.9rem); line-height:1.25; margin-bottom:.7rem; text-wrap:balance }
-  .lead{ color:var(--ink-dim); max-width:42rem }
+  .lead{ color:var(--ink-dim); max-width:42rem } .lead code{ font:inherit; color:var(--accent) }
   .story{ font:1.19rem/1.68 var(--serif); color:var(--ink-soft); max-width:37rem }
   .story p + p{ margin-top:1em }
   .story b{ color:var(--ink) } .story em{ color:var(--primary) }
@@ -163,6 +163,8 @@
   <h2>What happened in July</h2>
   <p class="lead">Twenty shards. In the tool, each one turns up when something real happens at your keyboard, and that's the better way
   to find them. If you'd rather read now, open them here. The last one is the ending.</p>
+  <p class="lead" style="margin-top:1rem">In the tool, <code>cyberprompt lore</code> shows your level and the ones you have. <code>cyberprompt lore 3</code> reads one,
+  or gives you a hint. <code>cyberprompt lore story</code> tells the story so far.</p>
   <div class="bar"><button type="button" id="all">Open everything</button></div>
 <!-- lore:shards -->
 <details class="shard" id="shard-1"><summary><span class="no">01</span><span class="hint">Let the forge read one prompt.</span><span class="name">Exit Code 0</span></summary><div class="story"><p>The process that lost the order ended with exit code 0. Zero means success. Zero means nobody downstream will ever look.</p><p>WORDRUNNER keeps that zero pinned above its desk, next to the one question it can't close. The order said <em>build me this</em>. The log kept <em>build</em>. The log kept <em>me</em>. Whatever <em>this</em> was pointing at is nowhere to be seen. The easy theory is that it went over the wall. WORDRUNNER writes down <em>over the wall</em>, and a question mark.</p></div></details>
