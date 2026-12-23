@@ -155,9 +155,9 @@ remove the advisory from the conversation.
 
 22 December 2026, one run per case, Claude Sonnet 5.6 at medium effort:
 
-- **30 typed-prompt fixtures:** median 3.4 s, slowest 8.7 s, several running at once. 10 rewritten,
-  20 passed as already clear, none rejected. No forbidden addition was found.
-- **6 agent briefs for each of three families:** median 5 to 7 s. 15 of 18 rewritten.
+- **30 typed-prompt fixtures:** median 4.0 s, slowest 12.4 s, with many calls running at once. 11 rewritten,
+  19 passed as already clear, none rejected. None of the additions each fixture forbids appeared.
+- **6 agent briefs for each of three families:** median 5 to 9 s. 15 of 18 rewritten, 3 passed as already short and complete.
 - **Engines on one correction prompt:** Sonnet 5.6 about 3.5 s, GPT-6 Luna 5.5 s, GPT-6.2 Sol 6.9 s,
   Opus 5.6 9.7 s, Gemini Hydrogen 14.7 s, Neon 22.4 s. All six got it right.
 
