@@ -24,11 +24,12 @@ _SKIP = re.compile(r"^[\W_]*(?:skipit\b|skip it\s*(?:[,.:;!\-–—]|$))|(?:^|[\
 
 def clean(prompt):
     """The forge's private copy, without transcription artifacts or our own pasted output."""
-    kept = []
+    kept, ours = [], False
     for line in prompt.split("\n"):
         bare = _GUTTER.sub("", line)
-        if (line.strip() in _CREDITS or bare.startswith(("⟨ WORDRUNNER.EXE ⟩", "▸▸ SYNC MILESTONE"))
-                or _WRAPPER.match(line)):
+        # The daemon's other lines are only ours when they directly follow its first one.
+        ours = bare.startswith("⟨ WORDRUNNER.EXE ⟩") or ours and bare.startswith(("▹ ", "▸▸ "))
+        if ours or line.strip() in _CREDITS or bare.startswith("▸▸ SYNC MILESTONE") or _WRAPPER.match(line):
             continue
         kept.append(line)
     out = []
@@ -106,7 +107,7 @@ def advisory(result):
 
 def record(result, session=None):
     out = result["output"] if isinstance(result["output"], dict) else {}
-    store.append("log.jsonl", {
+    return store.append("log.jsonl", {
         **{k: result[k] for k in ("mode", "host", "target", "engine", "disposition", "warrant", "error", "ms", "original")},
         "session": session, "optimized": result["text"] if result["disposition"] == "rewrite" else None,
         **{k: out.get(k) for k in ("tasks", "requirements", "dropped", "assumptions")}})

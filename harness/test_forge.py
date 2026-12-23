@@ -266,7 +266,7 @@ class PeopleGetForged(Scratch):
         self.stub("claude", PASS)
         out = self.hook(FR)
         self.assertNotIn("hookSpecificOutput", out)
-        self.assertIn("passthrough", out["systemMessage"])
+        self.assertIn("sent as typed", out["systemMessage"])
 
     def test_off_recursion_short_and_shortcuts(self):
         for out in (self.hook("trop court"), self.hook("/help " + FR), self.hook("!ls " + FR),

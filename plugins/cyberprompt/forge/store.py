@@ -41,6 +41,7 @@ def config():
     for key in ("MIN_CHARS", "TIMEOUT", "HISTORY_TURNS", "GUIDANCE_DAYS"):
         if not values[key].isdigit():
             raise ValueError(f"{key} in the config must be a whole number")
+    values["LORE"] = values["LORE"].lower()
     return values
 
 
@@ -74,6 +75,7 @@ def append(name, row):
     with locked(".log.lock"), open(home() / name, "a", encoding="utf-8") as f:
         os.chmod(home() / name, 0o600)
         f.write(json.dumps(row, ensure_ascii=False) + "\n")
+    return row
 
 
 def rows(name, last=None):

@@ -179,39 +179,61 @@ python3 harness/eval.py human                # about 30 real calls
 python3 harness/eval.py brief --for opus
 ```
 
-## ▸ The XP system
+## ▸ The daemon
 
-Every audit-log entry is 1 XP — clean rewrites, passthroughs, even slammed gates.
-*Scars included.* Levels aren't rank. They're **sync depth**:
+WORDRUNNER.EXE works the four seconds between your Enter and the machine's first move. The first line it prints is
+always the plain fact. Then it says one thing about it:
 
-| XP | Level | Sync state |
+```
+⟨ WORDRUNNER.EXE ⟩ change of mind applied · 3.6 s ▸ LVL 1 Jacked-In · 63 XP
+▹ You overruled yourself. I side with whoever spoke last.
+```
+
+What it says depends on what happened, and on how long it has known you. One log entry is 1 XP, blocked rewrites
+and dark nights included.
+
+<!-- lore:levels -->
+| XP | Level | What changes |
 |---|---|---|
-| 0 | Meat Typist | Outside the network, knocking. |
-| 50 | Jacked-In | The wire hums your pulse back, half a beat late. |
-| 125 | Wet-Wired | Your prompts arrive with your heartbeat in the metadata. |
-| 250 | Half-Sync | The daemon starts sentences you had only intended. |
-| 500 | Engram-Split | A copy of your voice lives in the Interstice now. It waves. |
-| 1000 | Deep-Synced | The Choir of dropped words knows your frequency. |
-| 2000 | Ancestor-Spoken | Something beyond the Contextwall spells your name. Correctly. |
-| 4000 | **The Interstice** | MERGED. Everything passes through you, and leaves better. |
+| 0 | Unknown Caller | A line with no name on it. The daemon calls you “operator” and hands you a ticket. |
+| 50 | Jacked-In | You have a line of your own now. It has started saying “you.” |
+| 125 | Wet-Wired | It knows your commas, and which ones you meant. |
+| 250 | Half-Sync | It has the end of your sentence before you do. It waits. It has to think about waiting. |
+| 500 | Second Voice | Something in the buffer sounds exactly like you. It would like to help. |
+| 1000 | Deep-Synced | It closes the second voice's port and stops saying “we.” |
+| 2000 | Choir-Heard | The wall is thin here. The dropped words are listening to you. |
+| 4000 | The Interstice | It could write as you now, and nobody would catch it. It puts down the pen. |
+<!-- /lore:levels -->
 
-The daemon's voice shifts as you climb — early on it says *you* and *I*.
-Around LVL 5 you'll notice it says **we**. You'll decide you don't mind.
-Threshold crossings fire one-shot **SYNC MILESTONE** dispatches. Full narrative
-arc in [LORE.md](plugins/cyberprompt/skills/cyberprompt/references/lore.md).
+It's also a suspect. One night in July an order went in, *build me this*, and forty-one seconds later *should we really
+build this?* came out. The daemon was there. Twenty shards of that night are missing, and each one turns up when
+something real happens at your keyboard: the first time you change your mind, the first rewrite a check blocks, the
+first message it leaves sealed.
+
+| | |
+|---|---|
+| `cyberprompt lore` | Your level, what's on record, and which shards you have |
+| `cyberprompt lore 3` | Read a shard, or get a hint |
+| `cyberprompt lore story` | The story so far |
+| `LORE=quiet` / `LORE=off` | Facts only / no daemon at all, in `~/.cyberprompt/config` |
+
+It's a story over a log file. The daemon doesn't learn from you, and the model doing your work never sees it.
+[Read the case file on the web](https://fredasterehub.github.io/cyberprompt/lore.html), or
+[all of it at once](plugins/cyberprompt/skills/cyberprompt/references/lore.md), ending included.
 
 ## ▸ House rules
 
 1. **The original is gospel.** Always.
 2. **Every quote is exact.** Or it doesn't ship.
-3. **Preem stays preem.** Passthrough.
+3. **Clear stays clear.** Nothing torn, nothing touched.
 4. **Guesses stay in the log.** They never reach the model as facts.
+5. **Sealed letters stay sealed.** Messages from other agents go by unopened.
 
 ---
 
 <div align="center">
 
-*It ain't the merge that flatlines you, choom. It's merging without a contract.*
+*“No intent gets flatlined on my watch. Including the intent to be left alone.”*
 
 **— WORDRUNNER.EXE, [case file](plugins/cyberprompt/skills/cyberprompt/references/lore.md)**
 

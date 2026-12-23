@@ -57,16 +57,17 @@ def _hook(host):
     context, whole = core.advisory(result) if result["disposition"] == "rewrite" else (None, False)
     if result["disposition"] == "rewrite" and context is None:
         result.update(disposition="rejected", error="the advisory is too long to deliver")
-    core.record(result, session)
+    row = core.record(result, session)
     guidance.refresh_in_background(int(cfg["GUIDANCE_DAYS"]))
 
-    top = lore.header() + "\n" if cfg["LORE"] == "on" else ""
+    top = lore.header(row, cfg["LORE"])
     if context:
         shown = result["text"] if whole else "(rewrite too long to include: the model received your quoted requests and conditions only)"
-        return _say(host, context=context, notice=f"{top}---\n{shown[:8000]}\n▸ skipit to bypass")
+        return _say(host, context=context, notice=f"{top}\n---\n{shown[:8000]}\n▸ skipit to bypass")
     if result["disposition"] == "pass_through":
-        return _say(host, notice=f"{top}▸ Already preem, choom. I don't touch preem — passthrough.")
-    _say(host, notice=f"cyberprompt: {result['error']} — original prompt used unchanged.")
+        return _say(host, notice=top)
+    why = f"cyberprompt: {result['error']} — original prompt used unchanged."
+    _say(host, notice=f"{top}\n{why}" if cfg["LORE"] in ("on", "quiet") else why)
 
 
 def cmd_hook(args):
@@ -143,12 +144,12 @@ def cmd_status(_args):
 
 def _follow():
     """Show each rewrite as it lands, for CLIs that do not draw hook notices (agy)."""
-    seen = len(store.rows("log.jsonl"))
+    seen, mode = len(store.rows("log.jsonl")), store.config()["LORE"]
     print("cyberprompt: waiting for the next prompt (Ctrl+C to stop)", flush=True)
     while True:
         rows = store.rows("log.jsonl")
         for r in rows[seen:]:
-            print(f"\n{r['ts'][11:19]} {r['host'] or 'agent'} → {r['target']}  {r['disposition']}\n"
+            print(f"\n{r['ts'][11:19]} {r['host'] or 'agent'} → {r['target']}\n{lore.header(r, mode)}\n"
                   + _CONTROL.sub("", r["optimized"] or r["error"] or "used as typed"), flush=True)
         seen = len(rows)
         time.sleep(1)
@@ -162,6 +163,11 @@ def cmd_log(args):
             return 0
     for r in store.rows("skips.jsonl" if args.skips else "log.jsonl", args.count):
         print(json.dumps(r, ensure_ascii=False, indent=None if args.skips else 1))
+    return 0
+
+
+def cmd_lore(args):
+    print(lore.case_file(args.what))
     return 0
 
 
@@ -202,6 +208,9 @@ def main(argv=None):
     s.add_argument("--skips", action="store_true", help="prompts left alone, and why")
     s.add_argument("--follow", action="store_true", help="show each rewrite as it happens")
     s.set_defaults(run=cmd_log)
+    s = sub.add_parser("lore", help="WORDRUNNER.EXE's case file: your level, and the story recovered so far")
+    s.add_argument("what", nargs="?", metavar="N|story|all", help="one shard, the story so far, or everything (spoilers)")
+    s.set_defaults(run=cmd_lore)
     s = sub.add_parser("guidance", help="show or refresh the per-family prompting guidance")
     s.add_argument("action", choices=("show", "refresh"))
     s.add_argument("names", nargs="*", help="families, or model names with show")

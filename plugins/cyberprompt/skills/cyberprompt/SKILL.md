@@ -34,6 +34,7 @@ Only what a person types in an interactive window is forged. Left untouched: mes
 | Recent rewrites, with what was asked and dropped | `cyberprompt log 3` |
 | Watch rewrites live in a side pane (agy's terminal does not display them) | `cyberprompt log --follow` |
 | Why a prompt was left alone | `cyberprompt log 10 --skips` |
+| The daemon, their level, XP, shards or the story | `cyberprompt lore`, `cyberprompt lore 3`, `cyberprompt lore story`. Show the output as it is. Never reveal a shard they haven't recovered unless they ask for spoilers (`cyberprompt lore all`). |
 | Fresh guidance now | `cyberprompt guidance refresh` |
 | One prompt as typed | start or end that prompt with `skipit` |
 
@@ -53,6 +54,6 @@ After a bad rewrite: Esc, then Esc twice, restore the conversation, resend with 
 | `TIMEOUT` | `60` | Seconds before the original is used (keep under 80); a brief gets three times as long |
 | `HISTORY_TURNS` | `4` | Recent prompts shown to the forge to resolve "it" and "that"; `0` for none |
 | `GUIDANCE_DAYS` | `7` | How often official docs are checked; `0` for never |
-| `LORE` | `on` | The WORDRUNNER.EXE header |
+| `LORE` | `on` | WORDRUNNER.EXE. `quiet` keeps only its first line, the plain fact; `off` removes it |
 
-`log.jsonl` in the same folder keeps full prompts, readable only by the user. The persona's backstory is in `references/lore.md`.
+`log.jsonl` in the same folder keeps full prompts, readable only by the user. The full story, spoilers included, is in `references/lore.md`.

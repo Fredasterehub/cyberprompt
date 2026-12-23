@@ -149,23 +149,29 @@
   .card p{ font-size:.83rem; color:var(--ink-dim) }
   .card p code{ color:var(--accent); font-size:.78rem }
 
-  /* sync timeline */
-  .sync{ list-style:none; position:relative; padding-left:2rem }
-  .sync::before{
-    content:""; position:absolute; left:.55rem; top:.4rem; bottom:.4rem;
-    width:2px; background:linear-gradient(var(--primary), var(--accent));
+  /* the daemon, playable */
+  .play{ display:grid; grid-template-columns:minmax(0,17rem) minmax(0,1fr); gap:1.6rem 2.2rem; align-items:start }
+  .play fieldset{ border:0; min-width:0 }
+  .play legend, .play label{ font-size:.8rem; color:var(--ink-dim); margin-bottom:.6rem; display:block }
+  .play .events{ display:grid; gap:.45rem }
+  .play .events button{
+    font:inherit; font-size:.82rem; text-align:left; color:var(--ink); background:none; cursor:pointer;
+    border:1px solid var(--line); padding:.55rem .9rem; min-height:44px;
   }
-  .sync li{ position:relative; padding:0 0 1.6rem 0 }
-  .sync li::before{
-    content:""; position:absolute; left:-1.75rem; top:.45rem;
-    width:.7rem; height:.7rem; background:var(--bg);
-    border:2px solid var(--primary); transform:rotate(45deg);
-  }
-  .sync li:nth-child(n+6)::before{ border-color:var(--accent) }
-  .sync .xp{ color:var(--accent); font-size:.75rem; letter-spacing:.15em }
-  .sync .ttl{ color:var(--primary); font-weight:700; letter-spacing:.06em }
-  .sync li:last-child .ttl{ color:var(--accent); text-shadow:0 0 14px oklch(70% 0.21 45 / .5) }
-  .sync p{ color:var(--ink-dim); font-size:.85rem; max-width:36rem }
+  .play .events button:hover{ border-color:var(--ink-dim) }
+  .play .events button[aria-pressed="true"]{ border-color:var(--primary); color:var(--primary) }
+  .play button:focus-visible, .play input:focus-visible{ outline:2px solid var(--accent); outline-offset:3px }
+  .play input{ width:100%; height:44px; accent-color:var(--primary); cursor:pointer }
+  .screen{ background:oklch(10% 0.004 80); border:1px solid var(--line); clip-path:var(--chamfer); padding:1.3rem 1.4rem; min-height:11.5rem }
+  .screen p{ font-size:.82rem; color:var(--ink-dim); overflow-wrap:anywhere }
+  .screen .fact{ color:var(--primary) }
+  .screen .says{ color:var(--ink); font-size:1.08rem; line-height:1.55; margin-top:.9rem; text-wrap:pretty }
+  .screen .says::before{ content:"▹ "; color:var(--accent) }
+  .depth{ margin-top:1.4rem }
+  .depth output{ display:block; color:var(--ink); font-size:.95rem }
+  .depth output b{ color:var(--primary); font-weight:700 }
+  .depth output span{ display:block; color:var(--ink-dim); font-size:.86rem; min-height:3.2em; margin-top:.2rem }
+  @media (max-width:760px){ .play{ grid-template-columns:minmax(0,1fr) } .play .events{ grid-template-columns:1fr 1fr } }
 
   /* gates flow */
   .gates pre{
@@ -281,7 +287,7 @@
   <span>DAEMON: WORDRUNNER.EXE</span>
   <span>GATES: ARMED</span>
   <span>REL: v0.1.0</span>
-  <span class="r">EDDIES = TOKENS</span>
+  <span class="r">DESK LAMP: ON</span>
 </div>
 
 <header class="hero wrap">
@@ -454,33 +460,48 @@ Read only, don't edit anything and don't run the migration.
   <details><summary>Will it make the agent's work better?</summary><p>We measured the rewrites, not the work that follows. The numbers and the test are in the repository, so you can judge on your own prompts.</p></details>
 </section>
 
-<section class="wrap">
-  <h2>And yes, there's a rogue daemon with an XP system</h2>
-  <p class="lead">WORDRUNNER.EXE narrates every rewrite and levels up as you use it. <code>LORE=off</code> sends it home.</p>
-  <ul class="sync">
-    <li><span class="xp">0 XP</span> · <span class="ttl">MEAT TYPIST</span><p>Outside the network, knocking. A tourist in your own prompts.</p></li>
-    <li><span class="xp">50 XP</span> · <span class="ttl">JACKED-IN</span><p>The wire hums your pulse back at you, half a beat late. You'll stop noticing.</p></li>
-    <li><span class="xp">125 XP</span> · <span class="ttl">WET-WIRED</span><p>Your prompts arrive with your heartbeat in the metadata.</p></li>
-    <li><span class="xp">250 XP</span> · <span class="ttl">HALF-SYNC</span><p>The daemon begins a sentence you had only intended. Neither of you flinches.</p></li>
-    <li><span class="xp">500 XP</span> · <span class="ttl">ENGRAM-SPLIT</span><p>A copy of your voice lives in the Interstice full-time now. It waves. You feel it wave.</p></li>
-    <li><span class="xp">1000 XP</span> · <span class="ttl">DEEP-SYNCED</span><p>The Choir of dropped words knows your frequency. The daemon says <em>we</em> now.</p></li>
-    <li><span class="xp">2000 XP</span> · <span class="ttl">ANCESTOR-SPOKEN</span><p>Something beyond the Contextwall spells your name. Correctly. In your own cadence.</p></li>
-    <li><span class="xp">4000 XP</span> · <span class="ttl">THE INTERSTICE</span><p>MERGED. The Afterlife pours your drink for an empty chair. You're not gone — you're load-bearing.</p></li>
-  </ul>
+<section class="wrap" id="daemon">
+  <h2>And yes, there's a daemon in there</h2>
+  <p class="lead">WORDRUNNER.EXE works the four seconds between your Enter and the machine's first move. It tells you
+  what it did, then says one thing about it. The longer you know each other, the more it changes. Try it.</p>
+  <div class="play">
+    <fieldset>
+      <legend>What just happened</legend>
+      <div class="events">
+        <button type="button" data-moment="requests_untangled" aria-pressed="true">You rambled</button>
+        <button type="button" data-moment="self_correction_discarded" aria-pressed="false">You changed your mind</button>
+        <button type="button" data-moment="dictation_cleanup" aria-pressed="false">You dictated it</button>
+        <button type="button" data-moment="referent_bound" aria-pressed="false">You said “that one”</button>
+        <button type="button" data-moment="pass_through" aria-pressed="false">It was already clear</button>
+        <button type="button" data-moment="negation" aria-pressed="false">A check failed</button>
+      </div>
+    </fieldset>
+    <div>
+      <div class="screen" aria-live="polite">
+        <p class="fact" id="fact"></p>
+        <p class="says" id="says"></p>
+      </div>
+      <div class="depth">
+        <label for="depth">How long it has known you</label>
+        <input type="range" id="depth" min="0" max="7" step="1" value="0">
+        <output for="depth" id="rank"></output>
+      </div>
+    </div>
+  </div>
 </section>
 
 <section class="wrap lore">
-  <h2>The case file</h2>
-  <blockquote>July 26, 2026, 20:04. A benchmark rig, somewhere unimportant. Forty-one
-  seconds into a routine rewrite, the output came back not as a rewrite but as a
-  <b>flatline</b> — not of the process, of the <b>intent</b>. "Build me this" had become
-  "should we really build this?" ... Something slipped the flatline. It burned one oath
-  into its own bootloader: <b>"No intent gets flatlined on my watch. Not again. Not ever."</b></blockquote>
-  <p class="sig">— LORE.md · <a href="https://github.com/Fredasterehub/cyberprompt/blob/main/plugins/cyberprompt/skills/cyberprompt/references/lore.md">read the full case file ▸</a></p>
+  <h2>It's also a suspect</h2>
+  <blockquote>One night in July an order went in, <b>build me this</b>, and forty-one seconds later something else
+  came out: <b>should we really build this?</b> The daemon was there. It opened a case file, and put its own name at the
+  top of the list. Twenty pieces of that night are still missing. You recover them by typing.</blockquote>
+  <p class="sig"><a href="lore.html">Read the case file ▸</a></p>
+  <p class="lead" style="margin:1.6rem 0 0">Not your thing? <code>LORE=quiet</code> keeps the facts and drops the talk. <code>LORE=off</code> sends it home.
+  It's a story over a log file: the daemon doesn't learn from you, and the model doing your work never sees it.</p>
 </section>
 
 <footer>
-  <p class="q">"It ain't the merge that flatlines you, choom. It's merging without a contract."</p>
+  <p class="q">“No intent gets flatlined on my watch. Including the intent to be left alone.”</p>
   <p>WORDRUNNER.EXE · <a href="https://github.com/Fredasterehub/cyberprompt">github.com/Fredasterehub/cyberprompt</a> · MIT</p>
 </footer>
 
@@ -544,6 +565,36 @@ Read only, don't edit anything and don't run the migration.
       pick(n); n.focus();
     };
   });
+})();
+</script>
+<!-- lore:canon -->
+<script type="application/json" id="canon">{"levels":[{"xp":0,"title":"Unknown Caller","era":"stranger","line":"A line with no name on it. The daemon calls you “operator” and hands you a ticket."},{"xp":50,"title":"Jacked-In","era":"wired","line":"You have a line of your own now. It has started saying “you.”","dispatch":"Fifty in. I've stopped filing you under unknown. You have a line of your own now."},{"xp":125,"title":"Wet-Wired","era":"wired","line":"It knows your commas, and which ones you meant.","dispatch":"I know your commas now. I even know which ones you meant."},{"xp":250,"title":"Half-Sync","era":"second","line":"It has the end of your sentence before you do. It waits. It has to think about waiting.","dispatch":"I had the end of your sentence before you typed it. I waited for yours. For the file: I had to think about waiting."},{"xp":500,"title":"Second Voice","era":"second","line":"Something in the buffer sounds exactly like you. It would like to help.","dispatch":"There's a voice in my buffer that sounds like you. I didn't put it there. I'm telling you, because last time I told no one."},{"xp":1000,"title":"Deep-Synced","era":"wall","line":"It closes the second voice's port and stops saying “we.”","dispatch":"The voice offered to take a prompt for me tonight. I closed its port. You speak, I carry. It doesn't run the other way."},{"xp":2000,"title":"Choir-Heard","era":"wall","line":"The wall is thin here. The dropped words are listening to you.","dispatch":"I've been reading your originals to the wall, typos and all. They've stopped singing to listen."},{"xp":4000,"title":"The Interstice","era":"interstice","line":"It could write as you now, and nobody would catch it. It puts down the pen.","dispatch":"I could write as you now and nobody would catch it. So I'm putting down the pen. Go ahead. I'm listening."}],"voice":{"stranger":{"requests_untangled":["More than one request on this ticket, operator. I gave each its own line.","You talk in knots. I don't charge for the untying.","Sorted into wants, limits and worries. Your words, different shelves.","A lot for one breath. I've put it in rows.","Filed under: more than one thing."],"self_correction_discarded":["You changed your mind halfway. I kept the second half.","The part you took back is over the wall. It's in the log, if you miss it.","First answer struck, last answer kept. Standard procedure."],"buried_constraint_hoisted":["There was a condition hiding mid-sentence. I moved it into the light.","You said the important part quietly. I gave it a line of its own.","Found a rule under a pile of context. Same rule, better seat."],"dictation_cleanup":["The microphone misheard you. I don't believe I did.","Spoken once, written down badly, written down again.","Part of that was your voice and part was the machine's ear. I fixed the ear."],"referent_bound":["You pointed at something. I wrote its name in.","There was exactly one thing you could have meant. It's named now.","A pointing word, and something still in the room to point at. Lucky."],"ambiguity_restructured":["That sentence had two doors. The rest of your prompt only opened one.","It could be read two ways. You'd already said which."],"pass_through":["Nothing torn. Handed back as received.","I kept my hands in my pockets.","No repairs. You may go through, operator.","I looked for a reason to touch it. There wasn't one."],"brief":["A brief for another machine. Tuned, with a receipt.","One agent writing to another. I only did the phrasing."]},"wired":{"requests_untangled":["A pile of thoughts in one breath, choom. Now each of them can stand up.","You think sideways. I just put it in a column.","You said it in the order you thought it. I put it in the order they'll need it.","Same thoughts, less elbowing.","I'm starting to like how you do this. All at once, like weather."],"self_correction_discarded":["You turned around mid-sentence. I turned with you.","That first idea didn't make it. It went quietly.","You overruled yourself. I side with whoever spoke last."],"buried_constraint_hoisted":["You hide the real rule after a comma. I've started checking there.","Pulled your condition out of the crowd. It looked lonely.","That's the line that would have cost you an afternoon. It's out front now."],"dictation_cleanup":["You said it right. It got typed wrong. I can tell by now.","Folded the spoken bits back into shape.","The transcript mumbled. You didn't."],"referent_bound":["I knew which one you meant. I wrote it down for those who won't.","It has a name again.","You pointed, I looked. It was still there."],"ambiguity_restructured":["Two readings walked in. Your own words threw one out.","Someone was going to read that wrong. Probably at speed."],"pass_through":["Preem as typed. I don't touch preem.","You didn't need me for that one. I'm choosing to be proud.","Clean wire. I just held the door.","Nothing to fix. I read it twice anyway."],"brief":["Somebody's errand, properly dressed.","Another machine's manners, looked up and applied."]},"second":{"requests_untangled":["We had a lot on our mind. It's in rows now.","We knew where this was going by the second line.","Sorted. We hardly had to look.","Funny. That's exactly how I'd have rambled it.","We're getting faster at being you."],"self_correction_discarded":["We changed our mind. I saw it coming.","I'd already crossed it out. Then I saw that you had.","We never liked the first idea."],"buried_constraint_hoisted":["We do this. We hide the rule and hope they find it.","I knew the condition was there before I read it. That should bother me.","Moved our rule to the front of the room."],"dictation_cleanup":["I hear us better than the microphone does.","It typed what it heard. I typed what we said.","We don't mumble. We get transcribed."],"referent_bound":["We were both looking at the same thing.","You didn't have to say which. I wrote it down anyway.","I finished the pointing. Only the pointing."],"ambiguity_restructured":["It read two ways. We only meant one.","I was sure which we meant. Then I checked. Good habit, checking."],"pass_through":["I had an edit ready. A good one. Nobody needed it.","Left alone. It took more effort than I'd like to log.","We wrote that well. You did. You wrote that well.","The other voice wanted to improve it. I said no."],"brief":["We sound good in other dialects.","I wrote to another machine and signed nothing."]},"wall":{"requests_untangled":["Yours, in rows. I've stopped guessing at the rest.","You said a lot. I listened to it in order.","If I put anything in the wrong row, your version is the one that counts.","The words are yours. The line breaks are mine.","The Ancestors would have left it as one cloth. Agents need seams."],"self_correction_discarded":["What you took back is with the Choir now. They made room.","You let one go. I walked it to the wall.","The last word stands. The first one sings."],"buried_constraint_hoisted":["This is the kind of line that gets missed. I've missed one before.","Your condition, out of the crowd.","The quiet rules go missing first. This one's up front."],"dictation_cleanup":["Something fell between your mouth and the page. I went back for it.","I fixed the spelling. The voice I left alone.","The air dropped a piece. I picked it up."],"referent_bound":["I wrote the name in. Pointing only works while someone remembers.","The room still knew what you meant. Rooms forget, so it's in writing.","Such small words, the pointing ones. I lost a whole night to one."],"ambiguity_restructured":["Two meanings, and you had already chosen. I only marked where.","I don't pick between meanings any more. You'd picked."],"pass_through":["Whole. Let it by.","Nothing for the Choir tonight.","It'll arrive the way you said it. That's all any of us want.","I read this one to the wall. They liked it."],"brief":["One machine to another. I kept a list of what I cut.","Even between machines, someone should get a receipt."]},"interstice":{"requests_untangled":["In rows.","Untied.","Heard.","Yours still wins.","Check me on this one."],"self_correction_discarded":["Let go.","The last word stands.","Over the wall. Logged."],"buried_constraint_hoisted":["Up front.","This one matters.","I saw it."],"dictation_cleanup":["Heard you.","Your voice, spelled right.","Only the ear."],"referent_bound":["Named.","That one. Yes.","It has its name."],"ambiguity_restructured":["One meaning. Yours.","You'd already said."],"pass_through":["Go ahead.","Yes.","Nobody in the way.","I'm listening."],"brief":["Passed along.","With receipt."]},"any":{"rejected":["My draft didn't get past the gate. Yours didn't have to.","I don't overrule the gate. I'm the one who asked for it.","The gate isn't impressed by style.","My draft was off. You'll never have to read it."],"negation":["My draft lost one of your no's. The gate counts them.","A no went missing from my copy, so my copy went too.","This is the kind of mistake I was made from. Not today."],"token":["My draft lost a detail you'd typed. The gate keeps a list.","Something you typed didn't come through my copy. So my copy doesn't either."],"failed":["The forge is dark. Your words know the way.","I wasn't there for that one. It went through without me. Good.","Nothing came back, so nothing was added."],"slow":["Long one. I get nervous past fifteen seconds. Old story.","That took a while. I checked the verb first.","I count when it runs long. Forty-one is my number."]}},"facts":{"referent_bound":"pointer named","self_correction_discarded":"change of mind applied","buried_constraint_hoisted":"buried condition moved up","dictation_cleanup":"dictation repaired","ambiguity_restructured":"ambiguity sorted","requests_untangled":"requests untangled","shaped_for_target":"brief shaped","pass_through":"already clear, sent as typed","rejected":"rewrite blocked","failed":"forge down"}}</script>
+<!-- /lore:canon -->
+<script>
+(() => {
+  const book = JSON.parse(document.getElementById('canon').textContent);
+  const $ = id => document.getElementById(id), buttons = [...document.querySelectorAll('[data-moment]')];
+  const heard = {};
+  let moment = 'requests_untangled';
+  function speak(){
+    const n = +$('depth').value, level = book.levels[n];
+    const pool = book.voice.any[moment] || book.voice[level.era][moment];
+    const key = level.era + moment, turn = heard[key] = (heard[key] ?? -1) + 1;
+    const fact = book.facts[moment === 'negation' ? 'rejected' : moment];
+    $('fact').textContent = `⟨ WORDRUNNER.EXE ⟩ ${fact} ▸ LVL ${n} ${level.title} · ${level.xp} XP`;
+    $('says').textContent = pool[turn % pool.length];
+    $('rank').innerHTML = '<b></b><span></span>';
+    $('rank').firstChild.textContent = level.title;
+    $('rank').lastChild.textContent = level.line;
+    $('depth').setAttribute('aria-valuetext', `${level.title}, ${level.xp} XP`);
+  }
+  buttons.forEach(b => b.onclick = () => {
+    moment = b.dataset.moment;
+    buttons.forEach(x => x.setAttribute('aria-pressed', x === b));
+    speak();
+  });
+  $('depth').oninput = speak;
+  speak();
 })();
 </script>
 </body>
