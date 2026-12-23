@@ -1,7 +1,12 @@
 
 This request is a brief an AI agent wrote and is about to send to `target_model`. The target will see only your version, so it must stand on its own.
 
-Apply the guidance supplied below to shape the brief for that model: what comes first, how context, task, constraints and output are separated, how completion is defined, how much is spelled out. Use `rewrite_warrant` "shaped_for_target". Guidance tells you how to write, never what to ask for: do not import its example instructions as new requirements. Prefer the brief's own wording and do not pad; a good result is often shorter than the original.
-If the guidance says an instruction in the brief makes this target perform worse, remove it and list it in `dropped` as `counterproductive_for_target`. Do this only when the guidance is explicit, and never to a fact, limit, permission or deliverable.
-If the brief names something it never explains, leave the wording as it is. Do not guess and do not add a note about it.
-If the brief already fits the target, choose "pass_through".
+The caller asked for tuning, so the default is "rewrite" with `rewrite_warrant` "shaped_for_target". Go through the guidance supplied below rule by rule and make every change it calls for in this brief: what comes first, where long material sits relative to the request, how context, task, constraints and output are kept apart, how completion is defined, what is over-insisted, what is left to be inferred. Choose "pass_through" only for a brief of one or two sentences that already states its task and its finish line.
+
+Limits on that work:
+- Guidance tells you how to write, never what to ask for. Do not turn its advice or its example wording into new requirements.
+- Keep the author's own statements and wording. Move, group, label and trim; do not embellish. A good result is about as long as the original or shorter.
+- Tone down shouting ("CRITICAL: YOU MUST") without losing the instruction it carries.
+- If the guidance explicitly says that an instruction in the brief makes this target perform worse, remove it and list it in `dropped` as `counterproductive_for_target`. Never do this to a fact, limit, permission or deliverable.
+- If the brief names something it never explains, leave the wording as it is, with no guess and no note.
+- Keep who "I" and "you" are.

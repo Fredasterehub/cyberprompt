@@ -31,6 +31,7 @@ Only what a person types is forged. Left untouched: messages from other agents (
 | On or off in one CLI | `cyberprompt on codex` (or `claude`, `agy`) |
 | Status, engines, guidance dates | `cyberprompt status` |
 | Recent rewrites, with what was asked and dropped | `cyberprompt log 3` |
+| Watch rewrites live in a side pane (agy's terminal does not display them) | `cyberprompt log --follow` |
 | Why a prompt was left alone | `cyberprompt log 10 --skips` |
 | Fresh guidance now | `cyberprompt guidance refresh` |
 | One prompt as typed | start or end that prompt with `skipit` |

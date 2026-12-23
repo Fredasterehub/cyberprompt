@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CYBERPROMPT — your prompts jack in raw, they jack out preem</title>
-<meta name="description" content="A Codex CLI and Claude Code prompt optimizer that rewrites prompts in the millisecond before inference — guarded by deterministic gates, narrated by a rogue daemon, levelled by sync depth.">
+<meta name="description" content="A prompt forge for Claude Code, Codex and Antigravity. It sorts out what you type before the model reads it, and lets agents tune a brief for any model.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="CYBERPROMPT — your prompts jack in raw, they jack out preem">
-<meta property="og:description" content="A Codex CLI and Claude Code prompt optimizer that rewrites prompts in the millisecond before inference — guarded by deterministic gates, narrated by a rogue daemon, levelled by sync depth.">
+<meta property="og:description" content="A prompt forge for Claude Code, Codex and Antigravity. It sorts out what you type before the model reads it, and lets agents tune a brief for any model.">
 <meta property="og:url" content="https://fredasterehub.github.io/cyberprompt/">
 <meta property="og:image" content="https://raw.githubusercontent.com/Fredasterehub/cyberprompt/main/docs/assets/rain.gif">
 <meta name="twitter:card" content="summary_large_image">
@@ -226,19 +226,19 @@
   <span><span class="dot">●</span> INTERSTICE // ONLINE</span>
   <span>DAEMON: WORDRUNNER.EXE</span>
   <span>GATES: ARMED</span>
-  <span>REL: CLAUDE v0.0.4 · CODEX v0.1.0</span>
+  <span>REL: v0.1.0</span>
   <span class="r">EDDIES = TOKENS</span>
 </div>
 
 <header class="hero wrap">
   <div class="rain-clip"><canvas id="rain" aria-hidden="true"></canvas></div>
-  <div class="pre">// codex cli + claude code · userpromptsubmit hooks</div>
+  <div class="pre">// claude code + codex + antigravity</div>
   <h1>CYBER<span>PROMPT</span><span class="cursor"></span></h1>
   <p class="tag">Your prompts jack in raw. They jack out <b>preem</b>.</p>
-  <p class="sub">You type fast, loose, half-dictated. CYBERPROMPT catches each prompt in
-  the millisecond before Codex or Claude reads it and forges a sharper version — while hard
-  mechanical gates reject rewrites that lose or invent checkable requirements. A rogue daemon
-  narrates. An XP system deepens. Your original words stay gospel.</p>
+  <p class="sub">You type fast, loose, half-dictated. A few seconds later Claude, GPT or Gemini
+  reads your prompt with a sorted version beside it, in your own words. Mechanical checks throw out
+  a rewrite that loses a name, a number, a path or a quote. A rogue daemon narrates. An XP system
+  deepens. Your original words stay gospel.</p>
   <div class="cta">
     <a class="btn btn-primary" href="#install">JACK IN</a>
     <a class="btn btn-ghost" href="https://github.com/Fredasterehub/cyberprompt">SOURCE ▸ GITHUB</a>
@@ -249,11 +249,11 @@
     <pre><span class="hd">⟨ WORDRUNNER.EXE ⟩</span> <span class="lv">LVL 3 · Half-Sync ▸ 288 XP ▸ next @ 500 XP</span>
 <span class="qt">Sync at fifty percent. Sometimes I start the sentence before you do.</span>
 ---
-<span class="ok">Objective: identify which container is leaking memory, then report. No fixes.</span>
-<span class="ok">Constraints (each traceable to the original):</span>
-<span class="ok">  - do not kill any process          [source: "don't kill anything ok"]</span>
-<span class="ok">  - report only, await my decision   [source: "just tell me what you see"]</span>
-<span class="ok">Non-binding inference: memory growth started with last night's deploy.</span>
+<span class="ok">Look at the paperless container and find out why it runs out of memory.</span>
+<span class="ok">- it eats 6G then dies, it used to be around 800M</span>
+<span class="ok">- don't restart anything until we know</span>
+<span class="ok">- give me proof and next steps</span>
+<span class="ok">Not sure: is it the worker, redis, or a leak after the update?</span>
 <span class="qt">▸ skipit to bypass</span></pre>
   </div>
 </header>
@@ -262,63 +262,29 @@
   <h2>Why it doesn't betray you</h2>
   <div class="grid">
     <div class="card"><h3>Your words win</h3>
-      <p>The rewrite rides along as a suggestion — it never replaces what you
-      typed. If the two ever disagree, your version wins, by contract. The
-      daemon has seen what happens otherwise. It <em>is</em> what happens
-      otherwise.</p></div>
-    <div class="card"><h3>Every claim has a receipt</h3>
-      <p>If the rewrite says you required something, it has to quote the exact
-      words where you said it. No quote, no requirement. Anything the daemon
-      merely suspects is labeled as a guess — visibly, separately,
-      ignorable.</p></div>
-    <div class="card"><h3>Machine-checked, not vibe-checked</h3>
-      <p>Before the rewrite reaches your session, plain bash inspects it — no
-      AI judging AI. Right shape? Every requirement quoted? Under the length
-      cap? Your file names, paths and flags all still there? One miss and your
-      original ships untouched. ICE doesn't negotiate.</p></div>
+    <p>The rewrite rides along as a reading aid. It never replaces what you typed. If the two ever disagree, your version wins.</p></div>
+    <div class="card"><h3>Your words, quoted</h3>
+    <p>What you asked for and the conditions you set are shown to the model as exact quotes, checked letter by letter. No match, no rewrite.</p></div>
+    <div class="card"><h3>Machine-checked</h3>
+    <p>Plain code inspects every rewrite. Are your paths, flags, numbers and quoted strings all still there? Is there still a "don't" where you said don't? One miss and your original ships untouched. The checks don't prove the meaning is identical. That's why the original always goes along.</p></div>
+    <div class="card"><h3>Agents stay out of it</h3>
+    <p>A message from another agent, a headless run, a task given at launch: those pass through exactly as written. The forge is for what <b>you</b> typed.</p></div>
+    <div class="card"><h3>Your agents can use it too</h3>
+    <p>Before sending a task to another model, an agent can run <code>cyberprompt forge --for sol</code> and get its brief reshaped the way that model's maker recommends.</p></div>
+    <div class="card"><h3>Keeps up on its own</h3>
+    <p>Once a week it checks the official Anthropic, OpenAI and Google prompting pages. When they change, it learns the new rules. Every rule has to quote the page it came from.</p></div>
     <div class="card"><h3>Speaks fluent dictation</h3>
-      <p>Built for voice typing. "Port it to Python — no wait, Rust" ships
-      Rust, with your change of mind on the record. Questions stay questions.
-      "Maybe we should…" keeps its maybe. A word your mic butchered gets fixed
-      only when there's exactly one thing it could have been.</p></div>
-    <div class="card"><h3>Cleans up after your mic</h3>
-      <p>Voice transcription hallucinates — phantom subtitle credits, one line
-      stuck on repeat. That junk gets wiped from the copy the rewriter reads,
-      and only from that copy. What you actually submitted is never edited.
-      Ever.</p></div>
-    <div class="card"><h3>A daemon with no hands</h3>
-      <p>The rewriter gets no browser, no web search, no shell — and on Codex
-      it runs in a read-only sandbox where any tool activity at all voids the
-      run. Its isolated call still uses the network to reach the model's API,
-      nothing else. A poisoned log you pasted cannot turn it into an operator
-      because there is nothing else it <em>can</em> do.</p></div>
+    <p>"Port it to Python, no wait, Rust" ships Rust. Questions stay questions. "Maybe we should…" keeps its maybe. A word your mic butchered gets fixed only when there's exactly one thing it could have been.</p></div>
     <div class="card"><h3>Just enough memory</h3>
-      <p>The daemon remembers your last few messages — enough to know "the
-      chief" is <em>your</em> chief and "that file" is the one from two prompts
-      ago. Memory helps it understand you; it's forbidden from using it to add
-      work you didn't ask for. New topic? Memory dropped, on the spot.
-      <code>HISTORY_TURNS=0</code> switches it off entirely.</p></div>
+    <p>It sees your last few messages, enough to know that "the chief" is your chief. It is told never to use them to add work you didn't ask for. <code>HISTORY_TURNS=0</code> switches it off.</p></div>
     <div class="card"><h3>Knows when to shut up</h3>
-      <p>Leaving your prompt alone is the default, and that's enforced now, not
-      promised: to touch your words the daemon must name the one thing it's
-      fixing — an "it" that needed a name, a mid-sentence change of mind, a
-      requirement buried in an aside. "I made it clearer" doesn't count, and a
-      machine checks. Re-chroming preem is gonk vandalism.</p></div>
+    <p>A clear prompt goes through as typed. Re-chroming preem is gonk vandalism.</p></div>
     <div class="card"><h3>Your nerve is yours</h3>
-      <p>A rewriter that turns "then push it" into "confirm with me before
-      pushing" hasn't clarified anything — it has quietly taken back permission
-      you gave. Banned outright: no confirm-first, no ask-if-unsure, no cold
-      feet added on your behalf. You said push. It says push.</p></div>
+    <p>A rewriter that turns "then push it" into "confirm with me before pushing" has quietly taken back permission you gave. The forge is told to add no confirmations and no cold feet. You said push. It says push.</p></div>
     <div class="card"><h3>One word stands it down</h3>
-      <p>Say <code>skipit</code> at the start or end of a prompt and the forge
-      steps aside for that one — no call, no wait, one line of confirmation,
-      next prompt back to normal. Works typed or dictated ("skip it" at the
-      start does the same thing).</p></div>
+    <p>Say <code>skipit</code> at the start or end of a prompt and that one goes as typed, at no cost.</p></div>
     <div class="card"><h3>Fails open, always</h3>
-      <p>Timeout, API hiccup, garbage output, missing file — every failure has
-      the same ending: your prompt goes through exactly as you typed it, with a
-      visible note. The worst thing that can happen is <em>nothing
-      happened</em>.</p></div>
+    <p>Timeout, API hiccup, garbage output: your prompt goes through exactly as you typed it, with a visible note.</p></div>
   </div>
 </section>
 
@@ -338,74 +304,42 @@
 
 <section class="wrap gates">
   <h2>The gates</h2>
-  <pre><span class="g">schema valid?</span> ─▸ <span class="g">reason named?</span> ─▸ <span class="g">source_quotes verbatim?</span> ─▸ <span class="g">length ≤ ceiling?</span> ─▸ <span class="g">tokens retained/accounted?</span> ─▸ <span class="g">fits the slot?</span>
-     │                │                  │                        │                     │                        │
-     ▼ <span class="f">fail</span>           ▼ <span class="f">fail</span>             ▼ <span class="f">fail</span>                   ▼ <span class="f">fail</span>                ▼ <span class="f">fail</span>                   ▼ <span class="f">fail</span>
-               <span class="s">ORIGINAL PASSES THROUGH UNCHANGED — logged, flagged, fail-open</span></pre>
-  <p>The length cap scales with your prompt — twice its length plus headroom —
-  and the forge knows the budget before it writes a word: it tightens to fit,
-  or steps aside. Nobody meets the ICE by surprise. The retention gate
-  watches your specifics: every file name, path, flag and version you typed
-  must come out the other side letter-for-letter — or the daemon has to say,
-  on the record, why one was left out. Silent loss never ships. And when a
-  finished rewrite would overflow the slot the platform gives it, the forge
-  trims its own suggestion — never your constraints — and says so on both
-  sides of the glass.</p>
+  <pre><span class="g">right shape?</span> ─▸ <span class="g">reason named?</span> ─▸ <span class="g">quotes exact?</span> ─▸ <span class="g">short enough?</span> ─▸ <span class="g">nothing lost?</span> ─▸ <span class="g">"don't" still there?</span>
+     │               │                │                │                │                   │
+     ▼ <span class="f">fail</span>          ▼ <span class="f">fail</span>           ▼ <span class="f">fail</span>           ▼ <span class="f">fail</span>           ▼ <span class="f">fail</span>              ▼ <span class="f">fail</span>
+               <span class="s">YOUR PROMPT GOES THROUGH AS TYPED, WITH A NOTE</span></pre>
+  <p>Every file name, path, flag, version and number you typed must come out the
+  other side letter for letter, or be listed as something you took back. A check
+  that can't run counts as failed. None of them switches itself off.</p>
 </section>
 
 <section class="wrap install" id="install">
   <h2>Jack in</h2>
   <div class="install-grid">
     <div class="install-platform">
-      <h3>Codex CLI <span>// GPT-5.6 Sol</span></h3>
-      <pre><span class="c"># tested: Codex CLI 0.146.0; requires Bash, jq, git, GNU timeout, flock</span>
-<span class="k">codex plugin marketplace add</span> Fredasterehub/cyberprompt --ref main
-<span class="k">codex plugin add</span> cyberprompt@cyberprompt
-
-<span class="c"># start a new Codex session, then inspect + trust the hook</span>
-<span class="k">/hooks</span>
-
-<span class="c"># ● jack in — hot toggle, no restart</span>
-CYBERPROMPT_STATE="${CODEX_HOME:-$HOME/.codex}/cyberprompt"
-<span class="k">umask</span> 077
-<span class="k">mkdir -p</span> "$CYBERPROMPT_STATE" <span class="k">&amp;&amp; chmod</span> 700 "$CYBERPROMPT_STATE"
-<span class="k">touch</span> "$CYBERPROMPT_STATE/enabled"</pre>
-      <p>Installation does not auto-trust command hooks: open <code>/hooks</code>,
-      inspect the bundled <code>UserPromptSubmit</code> command, and trust it.
-      <code>/plugins</code> + Space toggles the whole bundle; remove only
-      <code>$CYBERPROMPT_STATE/enabled</code> for an instant optimizer-off switch
-      while keeping both skills available. Say <code>skipit</code> for one turn.</p>
+      <h3>Claude Code</h3>
+      <pre><span class="k">/plugin marketplace add</span> Fredasterehub/cyberprompt
+<span class="k">/plugin install</span> cyberprompt@cyberprompt</pre>
+      <p>Start a new session and say <b>cyberprompt on</b>.</p>
     </div>
     <div class="install-platform">
-      <h3>Claude Code <span>// Claude forge</span></h3>
-      <pre><span class="c"># requirements: Claude Code, jq — claude-5 ships in the box</span>
-<span class="k">/plugin marketplace add</span> Fredasterehub/cyberprompt
-<span class="k">/plugin install</span> cyberprompt@cyberprompt
-
-<span class="c"># ● jack in — hot toggle, no restart</span>
-<span class="k">mkdir -p</span> ~/.claude/cyberprompt <span class="k">&amp;&amp; touch</span> ~/.claude/cyberprompt/enabled</pre>
-      <p>The original Claude Code package remains at the repository root and
-      keeps its independent <code>~/.claude/cyberprompt</code> state. No plugin
-      system? <code>git clone</code> the repo anywhere and run
-      <code>install.sh</code>. Linux works out of the box; macOS needs GNU
-      <code>coreutils</code> + <code>flock</code> on <code>PATH</code>. Start a
-      new Claude Code session once after install; from then on, the sentinel
-      toggle is instant. Its measured defaults and test rig remain in
-      <code>harness/</code>.</p>
+      <h3>Codex</h3>
+      <pre><span class="k">codex plugin marketplace add</span> Fredasterehub/cyberprompt --ref main
+<span class="k">codex plugin add</span> cyberprompt@cyberprompt</pre>
+      <p>Start a new session, open <code>/hooks</code>, read the command and trust it.
+      Then say <b>cyberprompt on</b>.</p>
+    </div>
+    <div class="install-platform">
+      <h3>Antigravity <span>// agy</span></h3>
+      <pre><span class="k">git clone</span> https://github.com/Fredasterehub/cyberprompt
+<span class="k">agy plugin install</span> ./cyberprompt/plugins/cyberprompt</pre>
+      <p>Start a new session and say <b>cyberprompt on</b>. agy's terminal doesn't display the rewrite,
+      so keep <code>cyberprompt log --follow</code> open beside it.</p>
     </div>
   </div>
-  <p class="sol-note"><b>One repo, two native packages.</b> The Codex package lives in
-  <code>plugins/cyberprompt</code>, defaults its bounded forge to
-  <code>gpt-5.6-sol</code> at low effort, and includes
-  <code>$cyberprompt:cyberprompt</code> for operations plus
-  <code>$cyberprompt:gpt-5-6-sol</code> for current Sol prompt engineering.
-  That guide refreshes its working context from official documentation and current
-  primary sources on every use, dates its evidence through July 31, 2026 or later,
-  and supplies concrete deployment detail. It does not claim to change model
-  training data. The automatic per-prompt forge stays tool-less, uses its compact
-  release-tested contract, and fails open outside a Sol session. Both hosts keep
-  separate state, config, logs, and toggles; marketplace updates, reproducible gates,
-  and the harness live in this same repository.</p>
+  <p class="sol-note"><b>Experimental.</b> Needs Python 3.9 or later and one signed-in CLI. Tested on Linux.
+  Claude Sonnet 5.6 does the forging when Claude Code is installed, otherwise the CLI you're in uses its own family.
+  Nothing is forged until you switch it on. Prompts are logged on your machine, in <code>~/.cyberprompt</code>.</p>
 </section>
 
 <section class="wrap lore">
@@ -415,7 +349,7 @@ CYBERPROMPT_STATE="${CODEX_HOME:-$HOME/.codex}/cyberprompt"
   <b>flatline</b> — not of the process, of the <b>intent</b>. "Build me this" had become
   "should we really build this?" ... Something slipped the flatline. It burned one oath
   into its own bootloader: <b>"No intent gets flatlined on my watch. Not again. Not ever."</b></blockquote>
-  <p class="sig">— LORE.md · <a href="https://github.com/Fredasterehub/cyberprompt/blob/main/skills/cyberprompt/LORE.md">read the full case file ▸</a></p>
+  <p class="sig">— LORE.md · <a href="https://github.com/Fredasterehub/cyberprompt/blob/main/plugins/cyberprompt/skills/cyberprompt/references/lore.md">read the full case file ▸</a></p>
 </section>
 
 <footer>

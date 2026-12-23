@@ -8,7 +8,7 @@ import tempfile
 from . import store
 
 # Sonnet 5.6 forged in 3-4 s where the GPT and Gemini candidates took 5-22 s
-# (harness/engine-eval.md), so it is first everywhere it is installed.
+# (README, "Measured"), so it is first everywhere it is installed.
 DEFAULT = {
     "claude": ("claude-sonnet-5-6", "medium"),
     "codex": ("gpt-6-luna", "low"),

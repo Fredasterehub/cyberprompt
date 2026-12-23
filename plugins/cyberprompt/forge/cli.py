@@ -3,6 +3,7 @@ import argparse
 import json
 import os
 import sys
+import time
 
 from . import VERSION, core, engines, guidance, hosts, lore, provenance, store
 
@@ -124,7 +125,25 @@ def cmd_status(_args):
     return 0
 
 
+def _follow():
+    """Show each rewrite as it lands, for CLIs that do not draw hook notices (agy)."""
+    seen = len(store.rows("log.jsonl"))
+    print("cyberprompt: waiting for the next prompt (Ctrl+C to stop)", flush=True)
+    while True:
+        rows = store.rows("log.jsonl")
+        for r in rows[seen:]:
+            print(f"\n{r['ts'][11:19]} {r['host'] or 'agent'} → {r['target']}  {r['disposition']}\n"
+                  f"{r['optimized'] or r['error'] or 'used as typed'}", flush=True)
+        seen = len(rows)
+        time.sleep(1)
+
+
 def cmd_log(args):
+    if args.follow:
+        try:
+            _follow()
+        except KeyboardInterrupt:
+            return 0
     for r in store.rows("skips.jsonl" if args.skips else "log.jsonl", args.count):
         print(json.dumps(r, ensure_ascii=False, indent=None if args.skips else 1))
     return 0
@@ -163,7 +182,8 @@ def main(argv=None):
     sub.add_parser("status", help="switches, engines and guidance dates").set_defaults(run=cmd_status)
     s = sub.add_parser("log", help="recent rewrites, or prompts left alone and why")
     s.add_argument("count", nargs="?", type=int, default=3)
-    s.add_argument("--skips", action="store_true")
+    s.add_argument("--skips", action="store_true", help="prompts left alone, and why")
+    s.add_argument("--follow", action="store_true", help="show each rewrite as it happens")
     s.set_defaults(run=cmd_log)
     s = sub.add_parser("guidance", help="show or refresh the per-family prompting guidance")
     s.add_argument("action", choices=("show", "refresh"))
