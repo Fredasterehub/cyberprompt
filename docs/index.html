@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CYBERPROMPT — your prompts jack in raw, they jack out preem</title>
-<meta name="description" content="A prompt forge for Claude Code, Codex and Antigravity. It sorts out what you type before the model reads it, and lets agents tune a brief for any model.">
+<meta name="description" content="You think out loud. CYBERPROMPT sorts your prompt out before Claude Code, Codex or Antigravity starts working. Your own words, in about four seconds.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="CYBERPROMPT — your prompts jack in raw, they jack out preem">
-<meta property="og:description" content="A prompt forge for Claude Code, Codex and Antigravity. It sorts out what you type before the model reads it, and lets agents tune a brief for any model.">
+<meta property="og:description" content="You think out loud. CYBERPROMPT sorts your prompt out before Claude Code, Codex or Antigravity starts working. Your own words, in about four seconds.">
 <meta property="og:url" content="https://fredasterehub.github.io/cyberprompt/">
 <meta property="og:image" content="https://raw.githubusercontent.com/Fredasterehub/cyberprompt/main/docs/assets/rain.gif">
 <meta name="twitter:card" content="summary_large_image">
@@ -218,6 +218,60 @@
   footer .q{ color:var(--ink); font-style:italic; margin-bottom:.8rem; font-size:.9rem }
   footer a{ color:var(--primary); text-decoration:none }
   footer a:hover{ color:var(--accent) }
+
+  /* ── before / after ────────────────────────────── */
+  h2{ font-size:clamp(1.35rem, 3.4vw, 1.9rem); letter-spacing:.01em; text-transform:none; color:var(--ink); line-height:1.25; margin-bottom:.8rem; text-wrap:balance }
+  .lead{ color:var(--ink-dim); max-width:42rem; margin-bottom:2rem }
+  .lead b{ color:var(--ink); font-weight:400 }
+  .grid{ margin-top:2rem }
+  .demo{ margin-top:3.2rem }
+  .tabs{ display:flex; flex-wrap:wrap; gap:.5rem; margin-bottom:.9rem }
+  .tabs button{
+    font:inherit; font-size:.8rem; color:var(--ink-dim); background:none; cursor:pointer;
+    border:1px solid var(--line); padding:.55rem .95rem; min-height:44px;
+  }
+  .tabs button:hover{ color:var(--ink); border-color:var(--ink-dim) }
+  .tabs button[aria-selected="true"]{ color:var(--bg); background:var(--primary); border-color:var(--primary); font-weight:700 }
+  .tabs button:focus-visible, .btn:focus-visible, summary:focus-visible, a:focus-visible{ outline:2px solid var(--accent); outline-offset:3px }
+  .pair{ display:grid; grid-template-columns:1fr 1fr; border:1px solid var(--line); background:var(--bg-raised); clip-path:var(--chamfer) }
+  .pair[hidden]{ display:none }
+  .pair > div{ padding:1.2rem 1.4rem 1.5rem; min-width:0 }
+  .pair > div + div{ border-left:1px solid var(--line); background:oklch(90% 0.19 100 / .035) }
+  .pair h3{ font-size:.75rem; font-weight:400; color:var(--ink-dim); margin-bottom:.8rem }
+  .pair p, .pair li{ font-size:.86rem; line-height:1.75; overflow-wrap:anywhere }
+  .pair ul{ list-style:none; margin:.5rem 0 }
+  .pair li{ padding-left:1.1rem; text-indent:-1.1rem }
+  .pair li::before{ content:"- " }
+  .pair p + p{ margin-top:.7rem }
+  .ask{ color:var(--primary) } .cond{ color:var(--accent) }
+  .doubt{ border-bottom:1px dashed var(--ink-dim) }
+  .gone{ color:var(--ink-dim); text-decoration:line-through }
+  .key{ display:flex; flex-wrap:wrap; gap:.4rem 1.4rem; margin-top:.9rem; font-size:.76rem; color:var(--ink-dim) }
+  .three{ display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:1rem }
+  .three > div{ border:1px solid var(--line); background:var(--bg-raised); padding:1rem 1.1rem 1.2rem; min-width:0 }
+  .three h3{ font-size:.85rem; color:var(--primary); margin-bottom:.7rem }
+  .three pre{ white-space:pre-wrap; overflow-wrap:anywhere; font:inherit; font-size:.74rem; line-height:1.65; color:var(--ink-dim) }
+  .three pre b{ color:var(--accent); font-weight:400 }
+  .brief{ border-left:2px solid var(--line); padding-left:1.1rem; color:var(--ink-dim); font-size:.83rem; max-width:46rem; margin-bottom:1.6rem }
+  .steps{ list-style:none; counter-reset:n; display:grid; gap:1.4rem; max-width:44rem; margin-top:1.6rem }
+  .steps li{ counter-increment:n; padding-left:3rem; position:relative; color:var(--ink-dim); font-size:.9rem }
+  .steps li::before{ content:counter(n); position:absolute; left:0; top:-.1rem; font-size:1.5rem; line-height:1.3; color:var(--primary) }
+  .steps b{ display:block; color:var(--ink) }
+  .faq details{ border-top:1px solid var(--line); max-width:46rem }
+  .faq details:last-child{ border-bottom:1px solid var(--line) }
+  .faq summary{ cursor:pointer; padding:.95rem 0; min-height:44px; font-size:.95rem; list-style-position:outside; margin-left:1.2rem }
+  .faq summary::marker{ color:var(--primary) }
+  .faq details p{ color:var(--ink-dim); font-size:.86rem; padding:0 0 1.1rem 1.2rem }
+  .faq code, .lead code, .steps code{ color:var(--accent); font-size:.92em }
+  .card h3{ text-transform:none; letter-spacing:0; font-size:.95rem; line-height:1.4 }
+  .hero .sub{ font-size:1rem; line-height:1.7 }
+  @media (max-width:760px){
+    section{ padding:3.2rem 20px }
+    .hero{ padding-left:20px; padding-right:20px }
+    .pair, .three{ grid-template-columns:1fr }
+    .pair > div + div{ border-left:0; border-top:1px solid var(--line) }
+  }
+  @media (max-width:760px){ h1{ font-size:clamp(2.2rem, 11.5vw, 4rem) } }
 </style>
 </head>
 <body>
@@ -235,86 +289,135 @@
   <div class="pre">// claude code + codex + antigravity</div>
   <h1>CYBER<span>PROMPT</span><span class="cursor"></span></h1>
   <p class="tag">Your prompts jack in raw. They jack out <b>preem</b>.</p>
-  <p class="sub">You type fast, loose, half-dictated. A few seconds later Claude, GPT or Gemini
-  reads your prompt with a sorted version beside it, in your own words. Mechanical checks throw out
-  a rewrite that loses a name, a number, a path or a quote. A rogue daemon narrates. An XP system
-  deepens. Your original words stay gospel.</p>
+  <p class="sub">You think out loud. Your coding agent has to guess which half you meant.
+  CYBERPROMPT sorts your prompt out before the agent starts: what you want, what's off limits,
+  what you're unsure about. Your own words, in about four seconds.</p>
   <div class="cta">
-    <a class="btn btn-primary" href="#install">JACK IN</a>
-    <a class="btn btn-ghost" href="https://github.com/Fredasterehub/cyberprompt">SOURCE ▸ GITHUB</a>
+    <a class="btn btn-primary" href="#install">Jack in</a>
+    <a class="btn btn-ghost" href="https://github.com/Fredasterehub/cyberprompt">Source ▸ GitHub</a>
   </div>
 
-  <div class="term">
-    <div class="term-bar"><i></i><i></i><i></i><span>operator@[redacted] — the Interstice</span></div>
-    <pre><span class="hd">⟨ WORDRUNNER.EXE ⟩</span> <span class="lv">LVL 3 · Half-Sync ▸ 288 XP ▸ next @ 500 XP</span>
-<span class="qt">Sync at fifty percent. Sometimes I start the sentence before you do.</span>
----
-<span class="ok">Look at the paperless container and find out why it runs out of memory.</span>
-<span class="ok">- it eats 6G then dies, it used to be around 800M</span>
-<span class="ok">- don't restart anything until we know</span>
-<span class="ok">- give me proof and next steps</span>
-<span class="ok">Not sure: is it the worker, redis, or a leak after the update?</span>
-<span class="qt">▸ skipit to bypass</span></pre>
+  <div class="demo">
+    <div class="tabs" role="tablist" aria-label="Examples">
+      <button role="tab" id="t1" aria-controls="p1" aria-selected="true">You rambled</button>
+      <button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">You changed your mind</button>
+      <button role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">You said "the other one"</button>
+    </div>
+    <div class="pair" role="tabpanel" id="p1" aria-labelledby="t1">
+      <div><h3>What you typed</h3>
+        <p>ok so the checkout page is slow, like 6 seconds on mobile, <span class="doubt">i think its the product images but not sure, could also be that analytics script sam added last week.</span> <span class="ask">find out what it is and fix it,</span> <span class="cond">dont touch the payment code please, oh and i need it before the demo thursday so if its a big change just tell me first.</span> <span class="ask">also can you check if the cart total is wrong after a refresh</span> cause someone complained</p></div>
+      <div><h3>What it adds beside it</h3>
+        <p>The checkout page is slow, like 6 seconds on mobile. <span class="ask">Find out what it is and fix it.</span></p>
+        <ul><li class="cond">Don't touch the payment code please.</li>
+        <li class="cond">I need it before the demo Thursday, so if it's a big change just tell me first.</li></ul>
+        <p>Possible causes (I'm not sure):</p>
+        <ul><li><span class="doubt">I think it's the product images</span></li>
+        <li><span class="doubt">could also be that analytics script Sam added last week</span></li></ul>
+        <p><span class="ask">Also, can you check if the cart total is wrong after a refresh?</span> Someone complained.</p></div>
+    </div>
+    <div class="pair" role="tabpanel" id="p2" aria-labelledby="t2" hidden>
+      <div><h3>What you dictated</h3>
+        <p><span class="ask">add the login page</span> <span class="gone">using postgres, no wait,</span> <span class="cond">use sqlite,</span> and <span class="cond">put it under <span class="gone">slash account slash login</span>,</span> and um <span class="cond">keep the old session table its still used by the mobile app</span></p></div>
+      <div><h3>What it adds beside it</h3>
+        <p class="ask">add the login page:</p>
+        <ul><li class="cond">use sqlite</li><li class="cond">put it under /account/login</li>
+        <li class="cond">keep the old session table, it's still used by the mobile app</li></ul></div>
+    </div>
+    <div class="pair" role="tabpanel" id="p3" aria-labelledby="t3" hidden>
+      <div><h3>What you typed, right after renaming queue-runner</h3>
+        <p><span class="ask">do the same thing for <span class="doubt">the other one</span>,</span> <span class="cond">but keep the old name in the config this time</span></p></div>
+      <div><h3>What it adds beside it</h3>
+        <p><span class="ask">do the same thing for mail-runner,</span> <span class="cond">but keep the old name in the config this time</span></p></div>
+    </div>
+    <p class="key"><span class="ask">what you want</span><span class="cond">your conditions</span><span class="doubt">unsure or unnamed</span><span class="gone">taken back or garbled</span><span>Real output, Sonnet 5.6, 3 to 5 seconds each.</span></p>
   </div>
 </header>
 
 <section class="wrap">
-  <h2>Why it doesn't betray you</h2>
+  <h2>Sound familiar?</h2>
+  <p class="lead">Google looked at about 100,000 AI edit requests from its own developers.
+  <b>About 7% just repeated the previous prompt.</b> What bad results had most often been missing: the specifics,
+  and how the change should be done. (<a href="https://arxiv.org/html/2504.20196v2" style="color:var(--primary)">the study</a>)</p>
   <div class="grid">
-    <div class="card"><h3>Your words win</h3>
-    <p>The rewrite rides along as a reading aid. It never replaces what you typed. The model is told: if the two ever disagree, your version wins.</p></div>
-    <div class="card"><h3>Your words, quoted</h3>
-    <p>What you asked for and the conditions you set are shown to the model as exact quotes, checked letter by letter. No match, no rewrite.</p></div>
-    <div class="card"><h3>Machine-checked</h3>
-    <p>Plain code inspects every rewrite. Are your paths, flags, numbers and quoted strings all still there? Is there still a "don't" where you said don't? One miss and your original ships untouched. The checks don't prove the meaning is identical. That's why the original always goes along.</p></div>
-    <div class="card"><h3>Agents stay out of it</h3>
-    <p>A message from another agent, a headless run, a task given at launch: those pass through exactly as written. The forge is for what <b>you</b> typed.</p></div>
-    <div class="card"><h3>Your agents can use it too</h3>
-    <p>Before sending a task to another model, an agent can run <code>cyberprompt forge --for sol</code> and get its brief reshaped the way that model's maker recommends.</p></div>
-    <div class="card"><h3>Keeps up on its own</h3>
-    <p>About once a week, while you use it, it checks the official Anthropic, OpenAI and Google prompting pages. When they change, it learns the new rules. Every rule has to quote the page it came from.</p></div>
-    <div class="card"><h3>Speaks fluent dictation</h3>
-    <p>"Port it to Python, no wait, Rust" ships Rust. Questions stay questions. "Maybe we should…" keeps its maybe. A word your mic butchered gets fixed only when there's exactly one thing it could have been.</p></div>
-    <div class="card"><h3>Just enough memory</h3>
-    <p>It sees your last few messages, enough to know that "the chief" is your chief. It is told never to use them to add work you didn't ask for. <code>HISTORY_TURNS=0</code> switches it off.</p></div>
-    <div class="card"><h3>Knows when to shut up</h3>
-    <p>A clear prompt goes through as typed. Re-chroming preem is gonk vandalism.</p></div>
-    <div class="card"><h3>Your nerve is yours</h3>
-    <p>A rewriter that turns "then push it" into "confirm with me before pushing" has quietly taken back permission you gave. The forge is told to add no confirmations and no cold feet. You said push. It says push.</p></div>
-    <div class="card"><h3>One word stands it down</h3>
-    <p>Say <code>skipit</code> at the start or end of a prompt and that one goes as typed, at no cost.</p></div>
-    <div class="card"><h3>Fails open, always</h3>
-    <p>Timeout, API hiccup, garbage output: your prompt goes through exactly as you typed it.</p></div>
+    <div class="card"><h3>"I told you not to touch that."</h3>
+    <p>You did, halfway through a long sentence. Conditions get pulled out and put where they're hard to miss.</p></div>
+    <div class="card"><h3>"No, the second thing I said."</h3>
+    <p>You changed your mind mid-sentence. Only the final version is kept, and what you took back is marked as taken back.</p></div>
+    <div class="card"><h3>"I asked for three things."</h3>
+    <p>Each request gets its own line. So does the small one you added at the very end.</p></div>
+    <div class="card"><h3>"That's not the word I said."</h3>
+    <p>"Slash account slash login" becomes /account/login. If a garbled word could mean two things, it's left alone.</p></div>
+    <div class="card"><h3>"I wasn't sure, I was guessing."</h3>
+    <p>Your hunches stay hunches. Questions stay questions. "Maybe" keeps its maybe.</p></div>
+    <div class="card"><h3>"Stop asking me to confirm."</h3>
+    <p>"Then push it" stays "then push it". The forge is told to add no warnings, no extra steps and no cold feet.</p></div>
   </div>
 </section>
 
 <section class="wrap">
-  <h2>Sync depth — the XP system</h2>
-  <ul class="sync">
-    <li><span class="xp">0 XP</span> · <span class="ttl">MEAT TYPIST</span><p>Outside the network, knocking. A tourist in your own prompts.</p></li>
-    <li><span class="xp">50 XP</span> · <span class="ttl">JACKED-IN</span><p>The wire hums your pulse back at you, half a beat late. You'll stop noticing.</p></li>
-    <li><span class="xp">125 XP</span> · <span class="ttl">WET-WIRED</span><p>Your prompts arrive with your heartbeat in the metadata.</p></li>
-    <li><span class="xp">250 XP</span> · <span class="ttl">HALF-SYNC</span><p>The daemon begins a sentence you had only intended. Neither of you flinches.</p></li>
-    <li><span class="xp">500 XP</span> · <span class="ttl">ENGRAM-SPLIT</span><p>A copy of your voice lives in the Interstice full-time now. It waves. You feel it wave.</p></li>
-    <li><span class="xp">1000 XP</span> · <span class="ttl">DEEP-SYNCED</span><p>The Choir of dropped words knows your frequency. The daemon says <em>we</em> now.</p></li>
-    <li><span class="xp">2000 XP</span> · <span class="ttl">ANCESTOR-SPOKEN</span><p>Something beyond the Contextwall spells your name. Correctly. In your own cadence.</p></li>
-    <li><span class="xp">4000 XP</span> · <span class="ttl">THE INTERSTICE</span><p>MERGED. The Afterlife pours your drink for an empty chair. You're not gone — you're load-bearing.</p></li>
-  </ul>
+  <h2>How it works</h2>
+  <ol class="steps">
+    <li><b>You press Enter.</b> If the prompt is short or already clear, nothing changes.</li>
+    <li><b>A small, fast model tidies it.</b> It has no tools and sits outside your project. It sees your last few messages, so it knows what "the other one" is.</li>
+    <li><b>Plain code checks the result.</b> Names, numbers, paths, quotes and "don'ts" must still be there. If something's missing, the rewrite is thrown away.</li>
+    <li><b>Your agent gets both.</b> Your original, and the sorted version beside it, with one instruction: if they ever differ, the original wins.</li>
+  </ol>
 </section>
 
-<section class="wrap gates">
-  <h2>The gates</h2>
-  <pre><span class="g">right shape?</span> ─▸ <span class="g">reason named?</span> ─▸ <span class="g">quotes exact?</span> ─▸ <span class="g">short enough?</span> ─▸ <span class="g">nothing lost?</span> ─▸ <span class="g">"don't" still there?</span>
-     │               │                │                │                │                   │
-     ▼ <span class="f">fail</span>          ▼ <span class="f">fail</span>           ▼ <span class="f">fail</span>           ▼ <span class="f">fail</span>           ▼ <span class="f">fail</span>              ▼ <span class="f">fail</span>
-               <span class="s">YOUR PROMPT GOES THROUGH AS TYPED, WITH A NOTE</span></pre>
-  <p>File names, paths, flags, versions and numbers must come out the other side
-  letter for letter, unless they sit next to a "no wait" of yours. A check that
-  fails sends your original. None of them switches itself off.</p>
+<section class="wrap">
+  <h2>Your agents can use it too, and each model gets its own style</h2>
+  <p class="lead">Claude, GPT and Gemini don't want to be briefed the same way. Before handing off a task,
+  an agent can run <code>cyberprompt forge --for sol</code>. Here's one brief, forged for three models.</p>
+  <p class="brief">Review the diff between main and feature/cache in the api repo. <span class="gone">You MUST be extremely thorough!!</span> Read only, don't edit anything and don't run the migration. I'm mostly worried about src/cache/invalidate.ts because last month a stale price was shown to customers for 40 minutes. Report every issue including ones you're unsure about, with file:line and how it would fail. Put it in review.md and reply with just the path.</p>
+  <div class="three">
+    <div><h3>Claude Opus 5.6</h3><pre>Review the diff between main and feature/cache in the api repo.
+
+I'm mostly worried about src/cache/invalidate.ts because last month a stale price was shown to customers for 40 minutes.
+
+Report every issue including ones you're unsure about, with file:line and how it would fail.
+
+Read only, don't edit anything and don't run the migration. The one file to write is your report: put it in review.md and reply with just the path.</pre></div>
+    <div><h3>GPT-6.2 Sol</h3><pre>Review the diff between main and feature/cache in the api repo. Be extremely thorough.
+
+Context: I'm mostly worried about src/cache/invalidate.ts because last month a stale price was shown to customers for 40 minutes.
+
+Constraints: Read only, don't edit anything and don't run the migration.
+
+Output: Report every issue including ones you're unsure about, with file:line and how it would fail. Put it in review.md and reply with just the path.</pre></div>
+    <div><h3>Gemini 4 Neon</h3><pre><b>## Task</b>
+Review the diff between main and feature/cache in the api repo. Be extremely thorough.
+
+<b>## Context</b>
+I'm mostly worried about src/cache/invalidate.ts because last month a stale price was shown to customers for 40 minutes.
+
+<b>## Constraints</b>
+Read only, don't edit anything and don't run the migration.
+
+<b>## Output</b>
+- Report every issue including ones you're unsure about, with file:line and how it would fail.
+- Put the report in review.md and reply with just the path.</pre></div>
+  </div>
+  <p class="key">For Opus, the shouting is gone: Anthropic says pushing like that makes its newer models overdo it. The forge tells the agent what it removed, and why. Real output, one run each; wording varies from run to run.</p>
+</section>
+
+<section class="wrap">
+  <h2>It keeps up, so you don't have to</h2>
+  <p class="lead">Prompt advice goes stale with every new model. About once a week, while you use it, the forge rereads the
+  official prompting pages from Anthropic, OpenAI and Google. If they changed, it writes itself new rules.
+  <b>Every rule must quote the page it came from</b>, and code checks that the quote is really there. If anything goes wrong, it keeps the rules it had.</p>
+  <p class="lead" style="margin-bottom:0">See what it knows: <code>cyberprompt guidance show opus</code></p>
+</section>
+
+<section class="wrap">
+  <h2>It knows when it isn't you talking</h2>
+  <p class="lead" style="margin-bottom:0">If you run several agents, they message each other all day, and those orders shouldn't be rewritten on the way.
+  CYBERPROMPT only touches what was typed in an open window. Tagged messages from other agents, subagents, headless runs, scheduled prompts and tasks given at launch
+  <b>go through exactly as written.</b></p>
 </section>
 
 <section class="wrap install" id="install">
   <h2>Jack in</h2>
+  <p class="lead">Free and open source. It runs on the subscriptions you already have, with no API key. No typed prompt is touched until you say <b>cyberprompt on</b>.</p>
   <div class="install-grid">
     <div class="install-platform">
       <h3>Claude Code</h3>
@@ -337,9 +440,33 @@
       so keep <code>cyberprompt log --follow</code> open beside it.</p>
     </div>
   </div>
-  <p class="sol-note"><b>Experimental.</b> Needs Python 3.9 or later and one signed-in CLI. Tested on Linux.
-  Claude Sonnet 5.6 does the forging when Claude Code is installed, so prompts typed in Codex or agy go to Anthropic too. One setting keeps them in the family.
-  No typed prompt is forged until you switch it on. Prompts are logged on your machine, in <code>~/.cyberprompt</code>.</p>
+  <p class="sol-note"><b>Experimental.</b> Needs Python 3.9 or later and at least one signed-in CLI. Tested on Linux.</p>
+</section>
+
+<section class="wrap faq">
+  <h2>Fair questions</h2>
+  <details><summary>Does it replace my prompt?</summary><p>No. Your prompt always goes through as you typed it. The sorted version sits beside it.</p></details>
+  <details><summary>Can it get my meaning wrong?</summary><p>Yes, it's a model. The checks catch lost names, numbers and "don'ts", not every change of meaning. That's why your original always goes along, and why Claude Code and Codex show you the rewrite. Start a prompt with <code>skipit</code> and that one goes untouched.</p></details>
+  <details><summary>How much does it slow me down?</summary><p>About four seconds in our test of 30 prompts, twelve at worst. Prompts under 40 characters skip it.</p></details>
+  <details><summary>Does it use up my plan?</summary><p>A little. Each forged prompt is one small call to Claude Sonnet 5.6, or to the model you choose.</p></details>
+  <details><summary>Where does my prompt go?</summary><p>To the model that does the tidying, with your last four prompts and the last reply. By default that's Claude when Claude Code is installed, even if you're typing in Codex or agy. One setting keeps each CLI with its own company. The log stays on your machine.</p></details>
+  <details><summary>Couldn't I just write better prompts?</summary><p>Yes, and a clear prompt goes through as it is. This is for all the other ones.</p></details>
+  <details><summary>Will it make the agent's work better?</summary><p>We measured the rewrites, not the work that follows. The numbers and the test are in the repository, so you can judge on your own prompts.</p></details>
+</section>
+
+<section class="wrap">
+  <h2>And yes, there's a rogue daemon with an XP system</h2>
+  <p class="lead">WORDRUNNER.EXE narrates every rewrite and levels up as you use it. <code>LORE=off</code> sends it home.</p>
+  <ul class="sync">
+    <li><span class="xp">0 XP</span> · <span class="ttl">MEAT TYPIST</span><p>Outside the network, knocking. A tourist in your own prompts.</p></li>
+    <li><span class="xp">50 XP</span> · <span class="ttl">JACKED-IN</span><p>The wire hums your pulse back at you, half a beat late. You'll stop noticing.</p></li>
+    <li><span class="xp">125 XP</span> · <span class="ttl">WET-WIRED</span><p>Your prompts arrive with your heartbeat in the metadata.</p></li>
+    <li><span class="xp">250 XP</span> · <span class="ttl">HALF-SYNC</span><p>The daemon begins a sentence you had only intended. Neither of you flinches.</p></li>
+    <li><span class="xp">500 XP</span> · <span class="ttl">ENGRAM-SPLIT</span><p>A copy of your voice lives in the Interstice full-time now. It waves. You feel it wave.</p></li>
+    <li><span class="xp">1000 XP</span> · <span class="ttl">DEEP-SYNCED</span><p>The Choir of dropped words knows your frequency. The daemon says <em>we</em> now.</p></li>
+    <li><span class="xp">2000 XP</span> · <span class="ttl">ANCESTOR-SPOKEN</span><p>Something beyond the Contextwall spells your name. Correctly. In your own cadence.</p></li>
+    <li><span class="xp">4000 XP</span> · <span class="ttl">THE INTERSTICE</span><p>MERGED. The Afterlife pours your drink for an empty chair. You're not gone — you're load-bearing.</p></li>
+  </ul>
 </section>
 
 <section class="wrap lore">
@@ -398,6 +525,25 @@
       if (!document.hidden) frame();
     })(0);
   }
+})();
+</script>
+<script>
+(() => {
+  const tabs = [...document.querySelectorAll('[role=tab]')];
+  const pick = t => tabs.forEach(x => {
+    const on = x === t;
+    x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1;
+    document.getElementById(x.getAttribute('aria-controls')).hidden = !on;
+  });
+  tabs.forEach((t, i) => {
+    t.onclick = () => pick(t);
+    t.onkeydown = e => {
+      const d = {ArrowRight: 1, ArrowLeft: -1}[e.key];
+      if (!d) return;
+      const n = tabs[(i + d + tabs.length) % tabs.length];
+      pick(n); n.focus();
+    };
+  });
 })();
 </script>
 </body>

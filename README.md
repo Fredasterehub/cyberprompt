@@ -4,8 +4,9 @@
 
 **Your prompts jack in raw. They jack out preem.**
 
-*A prompt forge for Claude Code, Codex and Antigravity (agy). It sorts out what you type,
-and lets your agents tune a brief for the model that will read it.*
+*You think out loud. Your coding agent has to guess which half you meant.<br>
+CYBERPROMPT sorts your prompt out first, in your own words, in about four seconds.<br>
+For Claude Code, Codex and Antigravity (agy).*
 
 [![release](https://img.shields.io/github/v/tag/Fredasterehub/cyberprompt?style=flat-square&labelColor=121212&color=fcee0a&label=release)](https://github.com/Fredasterehub/cyberprompt/tags)
 [![web](https://img.shields.io/badge/web-the_Interstice-ff5e1a?style=flat-square&labelColor=121212)](https://fredasterehub.github.io/cyberprompt/)
@@ -22,35 +23,40 @@ and lets your agents tune a brief for the model that will read it.*
 
 ## ▸ What is this, choom?
 
-You type fast, loose, half-dictated:
+**You type this:**
+
+> ok so the checkout page is slow, like 6 seconds on mobile, i think its the product images but not sure, could
+> also be that analytics script sam added last week. find out what it is and fix it, dont touch the payment code
+> please, oh and i need it before the demo thursday so if its a big change just tell me first. also can you check
+> if the cart total is wrong after a refresh cause someone complained
+
+**Your agent gets it, plus this beside it:**
 
 ```
-regarde le container paperless stp il mange 6G puis oom, avant c'était genre 800M, je sais pas si c'est
-le worker ou redis ou un leak après update. investigue avec ce qu'il y a sur l'hôte, évite de restart
-tant qu'on sait pas et donne moi preuves + prochaines étapes
+The checkout page is slow, like 6 seconds on mobile. Find out what it is and fix it.
+
+- Don't touch the payment code please.
+- I need it before the demo Thursday, so if it's a big change just tell me first.
+
+Possible causes (I'm not sure):
+- I think it's the product images
+- could also be that analytics script Sam added last week
+
+Also, can you check if the cart total is wrong after a refresh? Someone complained.
 ```
 
-A few seconds later the model gets your prompt, plus this:
+That's real output. A prompt that is already clear goes through as typed.
 
-```
-Regarde le container paperless stp et investigue avec ce qu'il y a sur l'hôte.
+| Sound familiar? | What happens now |
+|---|---|
+| "I told you not to touch that." | Conditions are pulled out of the middle of the sentence and put where they're hard to miss. |
+| "No, the second thing I said." | "Using postgres, no wait, use sqlite" becomes "use sqlite". |
+| "I asked for three things." | Each request gets its own line. |
+| "The *other* one." | "The other one" becomes `mail-runner`, when your last messages make it clear. |
+| "That's not the word I said." | "slash account slash login" becomes `/account/login`. If a word could mean two things, it's left alone. |
+| "Stop asking me to confirm." | "Then push it" stays "then push it". The forge is told to add no warnings and no extra steps. |
 
-Problème :
-- il mange 6G puis oom
-- avant c'était genre 800M
-
-Contrainte :
-- évite de restart tant qu'on sait pas
-
-Doute :
-- je sais pas si c'est le worker ou redis ou un leak après update
-
-À me donner :
-- preuves
-- prochaines étapes
-```
-
-Same words, same language. A prompt that is already clear goes through as typed.
+It runs on the subscriptions you already have. No API key.
 
 ## ▸ Only what a person typed
 
@@ -71,7 +77,9 @@ entered in an interactive window and nothing marks it as a machine's. These are 
 
 An agent that types into a terminal without any tag looks exactly like a person. Nothing can tell them apart.
 
-## ▸ Agents can call the forge
+## ▸ Your agents can use it too
+
+Claude, GPT and Gemini don't want to be briefed the same way. Before handing off a task, an agent can run:
 
 ```bash
 cyberprompt forge --for gpt-6.2-sol < brief.md > forged.md
@@ -81,7 +89,9 @@ The forge shapes the brief using current official guidance for that family, and 
 vendor gives any. The result is on stdout. What was removed, and why, is on stderr. If forging fails you get
 the original back, byte for byte. The receiving model sees only the forged brief, so read it before you send it.
 
-**The guidance keeps itself current.** When the forge is used and the last check is over a week old, it checks
+[See one brief forged for three models.](https://fredasterehub.github.io/cyberprompt/)
+
+**It keeps up, so you don't have to.** Prompt advice goes stale with every new model. When the forge is used and the last check is over a week old, it checks
 the official Anthropic, OpenAI and Google pages in the background. If they changed, it writes new rules, and each rule must carry a
 quote that is really on the page or it is thrown away. The quote shows where a rule came from, not that the
 rule reads it correctly. If a check fails, the previous guidance stays.
