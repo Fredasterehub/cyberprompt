@@ -60,7 +60,7 @@ def _hook(host):
     row = core.record(result, session)
     guidance.refresh_in_background(int(cfg["GUIDANCE_DAYS"]))
 
-    top = lore.header(row, cfg["LORE"])
+    top = lore.header(row, cfg["LORE"], news=host != "agy")  # agy draws no notice: `log --follow` tells it
     if context:
         shown = result["text"] if whole else "(rewrite too long to include: the model received your quoted requests and conditions only)"
         return _say(host, context=context, notice=f"{top}\n---\n{shown[:8000]}\n▸ skipit to bypass")
@@ -149,7 +149,7 @@ def _follow():
     while True:
         rows = store.rows("log.jsonl")
         for r in rows[seen:]:
-            print(f"\n{r['ts'][11:19]} {r['host'] or 'agent'} → {r['target']}\n{lore.header(r, mode)}\n"
+            print(f"\n{r['ts'][11:19]} {r['host'] or 'agent'} → {r['target']}\n{lore.header(r, mode, news=r['host'] == 'agy')}\n"
                   + _CONTROL.sub("", r["optimized"] or r["error"] or "used as typed"), flush=True)
         seen = len(rows)
         time.sleep(1)

@@ -21,12 +21,12 @@ def case_file(book):
     out = ["<!-- Written by harness/build_lore.py from lore/canon.json. Edit that file instead. -->",
            "# WORDRUNNER.EXE: the case file", "",
            "> **Out of character:** this is a story laid over a log file. The daemon doesn't learn from you, XP is a",
-           "> count of log entries, and none of this ever reaches the model that does your work. `LORE=off` removes it.", ">",
+           "> count of log entries, and none of this is ever added to your prompts. `LORE=off` removes it.", ">",
            "> Everything is in here, ending included. To find it piece by piece, use the tool and run `cyberprompt lore`.",
            "", "## The Flatline", "", book["prologue"], "", "## The world", ""]
     out += [f"- **{name}.** {text}" for name, text in book["world"]]
     out += ["", "## House rules", ""] + [f"{i}. **{r}** {why}" for i, (r, why) in enumerate(book["rules"], 1)]
-    out += ["", "## The five acts", "", "What happens between you and the daemon. One act opens as each stretch of levels begins."]
+    out += ["", "## The six acts", "", "What happens between you and the daemon. One act opens as each stretch of levels begins."]
     for i, act in enumerate(acts):
         first = levels[act["level"]]["xp"]
         last = f"–{levels[acts[i + 1]['level']]['xp'] - 1}" if i + 1 < len(acts) else "+"

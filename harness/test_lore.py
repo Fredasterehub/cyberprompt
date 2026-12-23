@@ -1,6 +1,5 @@
 """Offline tests for WORDRUNNER.EXE: true to the event, never in the way, never sent to the model."""
 import json
-import re
 import sys
 import unittest
 from pathlib import Path
@@ -51,7 +50,7 @@ class Canon(unittest.TestCase):
         for target in ("opus", "gpt-6.2-sol", "gemini-4-neon"):
             tally.add(entry(mode="brief", target=target, host=None, warrant="shaped_for_target"))
         tally.skip({"reason": "skipit"})
-        tally.skip({"reason": "herdr tag"})
+        tally.skip({"reason": "tag:hc"})
         self.assertEqual(tally.shards(), list(range(1, len(BOOK["shards"]) + 1)))
 
     def test_generated_copies_are_current(self):
@@ -60,14 +59,15 @@ class Canon(unittest.TestCase):
 
 class Notice(unittest.TestCase):
     def test_the_fact_comes_first(self):
-        for row, want in ((entry(), "requests untangled · 3.8 s"), (entry("pass_through"), "already clear, sent as typed"),
-                          (entry("rejected"), "rewrite blocked"), (entry("failed"), "forge down")):
+        for row, want in ((entry(), "requests untangled · 3.8 s"), (entry("pass_through"), "sent as typed"),
+                          (entry("rejected"), "rewrite blocked"), (entry("failed"), "no rewrite available")):
             for mode in ("on", "quiet"):
                 self.assertTrue(shown([row], mode=mode)[0].startswith(f"{lore.MARK} {want} ▸ LVL 0"), want)
         self.assertEqual(len(shown([entry()], mode="quiet")), 1)
 
     def test_the_line_fits_the_event(self):
-        for row, pool in ((entry(warrant="dictation_cleanup"), "stranger/dictation_cleanup"),
+        for row, pool in ((entry(warrant="dictation_cleanup", dropped=[{"reason": "transcription_error"}]), "stranger/dictation_cleanup"),
+                          (entry(warrant="dictation_cleanup"), "stranger/requests_untangled"),
                           (entry("rejected", error="a prohibition or negation in the original is missing"), "any/negation"),
                           (entry("rejected", error="content token dropped without accounting: x"), "any/token"),
                           (entry("rejected", error="optimized_prompt is empty"), "any/rejected"),
@@ -84,31 +84,30 @@ class Notice(unittest.TestCase):
         spoke = [len(shown([entry("pass_through")] * n)) > 1 for n in range(10, 19)]
         self.assertEqual(sum(spoke), 3)
 
-    def test_milestone_and_shard_are_told_once(self):
+    def test_news_is_told_exactly_once(self):
+        told = {}
+        first = lore.notice(entry("pass_through"), [entry("pass_through")], [], "on", told)
+        self.assertIn("SHARD 01 · Exit Code 0, and 1 more", first)
+        self.assertNotIn("▸▸", lore.notice(entry(), [entry("pass_through"), entry()], [], "on", told))
         log = [entry()] * 50
-        self.assertIn("LVL 1 · Jacked-In", "\n".join(shown(log)))
-        self.assertNotIn("▸▸ LVL", "\n".join(shown(log + [entry()])))
-        self.assertIn("SHARD 01", "\n".join(shown(log[:1])))
-        self.assertNotIn("SHARD", "\n".join(shown(log[:2])))
+        self.assertIn("▸▸ LVL 1 · Jacked-In", lore.notice(entry(), log, [], "on", told))
+        self.assertNotIn("▸▸", lore.notice(entry(), log + [entry()], [], "on", told))
+        self.assertIn("SHARD 09", lore.notice(entry(), log, [{"reason": "tag:hc"}], "on", told))
 
-    def test_a_brief_does_not_swallow_the_news(self):
-        brief = entry(mode="brief", host=None, warrant="shaped_for_target", target="gpt-6.2-sol")
-        text = "\n".join(shown([entry()] * 49 + [brief, entry()]))
-        self.assertIn("▸▸ LVL 1", text)
-        self.assertIn("SHARD 12", text)
-
-    def test_skips_are_told_at_the_next_prompt_and_only_once(self):
-        a, b, c = (entry(ts=f"2026-12-23T12:0{i}:00-0500") for i in (0, 2, 4))
-        skips = [{"ts": "2026-12-23T12:01:00-0500", "reason": "herdr"}]
-        self.assertNotIn("SHARD 09", "\n".join(shown([a], skips)))
-        self.assertIn("SHARD 09", "\n".join(shown([a, b], skips)))
-        self.assertNotIn("SHARD 09", "\n".join(shown([a, b, c], skips)))
+    def test_shards_need_the_thing_they_describe(self):
+        tally = lore.Tally()
+        for target in ("opus", "gpt-6.2-sol", "gemini-4-neon"):
+            tally.add(entry("failed", mode="brief", target=target))
+        for reason in ("launch-argument", "headless", "scheduled", "unverified"):
+            tally.skip({"reason": reason})
+        self.assertFalse({9, 12, 13} & set(tally.shards()))
 
     def test_odd_rows_are_harmless(self):
         shown([{}, {"x": 1}, 7, {"dropped": [None], "ms": None, "ts": None, "disposition": "rewrite"}, entry()], [{}, 3])
 
     def test_our_pasted_lines_are_cleaned_and_other_peoples_are_not(self):
-        ours = lore.notice(entry(), [entry()], [])
+        ours = lore.notice(entry(), [entry()], [], "on", {})
+        self.assertEqual(len(ours.split("\n")), 3)
         self.assertEqual(core.clean(f"{ours}\nmy real words"), "my real words")
         self.assertEqual(core.clean("▹ a bullet of mine\nx"), "▹ a bullet of mine\nx")
 
@@ -132,7 +131,23 @@ class Live(Scratch):
         import subprocess
         out = subprocess.run([sys.executable, "-c", code, str(plugin)], capture_output=True, text=True,
                              env={"CYBERPROMPT_HOME": str(self.home)})
-        self.assertEqual(out.stdout.strip(), "cyberprompt: already clear, sent as typed", out.stderr)
+        self.assertEqual(out.stdout.strip(), "cyberprompt: sent as typed", out.stderr)
+
+    def test_news_survives_quiet_and_agy(self):
+        self.config("GUIDANCE_DAYS=0", "LORE=quiet")
+        self.assertNotIn("SHARD", self.hook(FR)["systemMessage"])
+        self.config("GUIDANCE_DAYS=0")
+        self.assertNotIn("SHARD", json.dumps(self.hook(FR, "agy")), "agy never shows it, so it must not count as told")
+        self.assertIn("SHARD 01", self.hook(FR)["systemMessage"])
+        self.assertNotIn("SHARD", self.hook(FR)["systemMessage"])
+
+    def test_damaged_memory_costs_nothing(self):
+        self.config("GUIDANCE_DAYS=0")
+        (self.home / "lore.json").write_text("{")
+        out = self.hook(FR)
+        self.assertIn("hookSpecificOutput", out)
+        self.assertIn("SHARD 01", out["systemMessage"])
+        self.assertNotIn("SHARD", self.hook(FR)["systemMessage"])
 
     def test_off_means_no_persona(self):
         for out in (answer(), PASS, "nonsense"):

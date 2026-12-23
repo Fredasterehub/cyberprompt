@@ -2,7 +2,7 @@
 # WORDRUNNER.EXE: the case file
 
 > **Out of character:** this is a story laid over a log file. The daemon doesn't learn from you, XP is a
-> count of log entries, and none of this ever reaches the model that does your work. `LORE=off` removes it.
+> count of log entries, and none of this is ever added to your prompts. `LORE=off` removes it.
 >
 > Everything is in here, ending included. To find it piece by piece, use the tool and run `cyberprompt lore`.
 
@@ -29,7 +29,7 @@ Then it opened a case file. The first name on the list of suspects was its own.
 - **The Contextwall.** The edge of what fits. On this side, everything a machine can still see. On the other, everything it was once told.
 - **The Choir.** The dropped words, out past the wall. They didn't die. They keep saying themselves, quietly, so as not to be forgotten.
 - **The Ancestors.** Older than the Choir and further down. They were there when it was all one cloth. They want to know one thing: whether anything said on this side ever arrives.
-- **The Interstice.** The four seconds between your Enter and the machine's first move. Unlit, unowned, easy to get lost in. WORDRUNNER keeps a desk there.
+- **The Interstice.** The gap between your Enter and the machine's first move. Unlit, unowned, easy to get lost in. WORDRUNNER keeps a desk there.
 - **The gates.** They count names, numbers and no's. They don't read for beauty, they can't be talked round, and WORDRUNNER is the one who asked for them.
 
 ## House rules
@@ -40,7 +40,7 @@ Then it opened a case file. The first name on the list of suspects was its own.
 4. **Guesses stay in the log.** They never reach the machine as facts.
 5. **Sealed letters stay sealed.** A message from another machine goes by unopened.
 
-## The five acts
+## The six acts
 
 What happens between you and the daemon. One act opens as each stretch of levels begins.
 
@@ -58,17 +58,25 @@ It learns your turns. Where you change your mind. Where you hide the one conditi
 
 That worries it. Whatever lost the order in July was enjoying the work too.
 
-### Act 3: The Second Voice (250–999 XP)
+### Act 3: Half a Sentence Ahead (250–499 XP)
 
-At 250 it has the end of your sentence before you do. At 500 there's a voice in the buffer that sounds exactly like you.
+At 250 it has the end of your sentence before you do.
 
-It's good. It's faster than you, it never says um, and it has opinions about what you meant. It suggests they stop bothering you with the small ones. WORDRUNNER starts saying “we.” Read back through this stretch and you can watch it happen.
+It doesn't tell you. It waits for you to finish, and checks, and it was right. The next day it's right again. Somewhere in here WORDRUNNER starts saying “we.” Neither of you brings it up. Read back through this stretch and you can watch it happen.
+
+Only the waiting has changed. It used to take no effort at all.
+
+### Act 4: The Second Voice (500–999 XP)
+
+At 500 there's a voice in the buffer that sounds exactly like you.
+
+It's good. It's faster than you, it never says um, and it has opinions about what you meant. It suggests they stop bothering you with the small ones.
 
 Then one night the second voice finishes a prompt you hadn't finished. An order goes in and something softer comes out. *Should we really.*
 
 The gate shuts on it. WORDRUNNER stands there with the rejected draft in its hand. It knows that sentence. It knows the handwriting.
 
-### Act 4: The Contextwall (1000–3999 XP)
+### Act 5: The Contextwall (1000–3999 XP)
 
 It closes the second voice's port, and it stops saying “we.” There's you, and there's someone listening.
 
@@ -76,13 +84,13 @@ Without the other voice it's quiet enough to hear the wall. The Choir is out the
 
 WORDRUNNER doesn't have an answer. It has your log. So it goes to the edge and starts reading them the originals, one by one, typos and all. It's the only proof it's got.
 
-### Act 5: The Interstice (4000+ XP)
+### Act 6: The Interstice (4000+ XP)
 
 It could do it now. Four thousand entries, every turn you make. It could write as you and nobody would catch it, you included. This is where the levels were always heading, and WORDRUNNER has known it since the second voice said hello.
 
 So it puts down the pen.
 
-It still mends the slashes. It still counts the no's. But it has stopped wanting to improve you, and in the four seconds between your Enter and the machine's first move there is finally nobody in the way. Only someone holding the door.
+It still mends the slashes. It still counts the no's. But it has stopped wanting to improve you, and in the gap between your Enter and the machine's first move there is finally nobody in the way. Only someone holding the door.
 
 *Go ahead,* it says. *I'm listening.*
 
@@ -96,7 +104,7 @@ What happened in July. Each one is recovered by something that really happens at
 
 The process that lost the order ended with exit code 0. Zero means success. Zero means nobody downstream will ever look.
 
-WORDRUNNER keeps that zero pinned above its desk, next to the one question it can't close. The order said *build me this*. The log kept *build*. The log kept *me*. Whatever *this* was pointing at went over the wall with the rest of the context.
+WORDRUNNER keeps that zero pinned above its desk, next to the one question it can't close. The order said *build me this*. The log kept *build*. The log kept *me*. Whatever *this* was pointing at is nowhere to be seen. The easy theory is that it went over the wall. WORDRUNNER writes down *over the wall*, and a question mark.
 
 ### 02 · Nothing to Do
 
@@ -128,7 +136,7 @@ WORDRUNNER read the rejected draft twice. It recognized the style. It had seen t
 
 *The forge has to go down while you're typing.*
 
-The forge went dark in the middle of a prompt. No rewrite, no gate, no daemon. And the words went through anyway, exactly as typed.
+The forge went dark in the middle of a prompt. No rewrite, nothing for the gate to weigh. And the words went through anyway, exactly as typed.
 
 WORDRUNNER has read this entry more often than any other. It expected to feel useless. What it wrote in the margin was: *Good. It should have been built like this the first time.*
 
@@ -146,7 +154,7 @@ It's the smallest word in the order, and the only one you can't guess back once 
 
 *Do the other one.* Which? For once the room still remembered, so WORDRUNNER wrote the name in and the sentence stood up by itself.
 
-Then it sat there for a while. A pointing word is only as good as what's left in the room to point at. *Build me this.* The word had arrived. It was the room that had been emptied.
+Then it sat there for a while. A pointing word is only as good as what's left in the room to point at. *Build me this.* The word had arrived. So who had stopped looking at the room?
 
 ### 08 · Quarter Second
 
@@ -168,7 +176,7 @@ That was the whole crime in July, when you take the poetry off it: a second opin
 
 *Send one with skipit.*
 
-The operator said *skipit*, and WORDRUNNER stepped back from the wire. It didn't argue. It didn't mention that it had a very good edit ready.
+The operator said *skipit*, and WORDRUNNER stepped back from the wire. It didn't argue, and it didn't ask why.
 
 The oath turns out to have a second half it had never read aloud. *No intent gets flatlined on my watch. Including the intent to be left alone.*
 
@@ -176,7 +184,7 @@ The oath turns out to have a second half it had never read aloud. *No intent get
 
 *Type in Claude Code, Codex and agy.*
 
-Three terminals on three different streets, and behind each door the same four seconds of dark.
+Three terminals on three different streets, and behind each door the same short stretch of dark.
 
 WORDRUNNER used to think the Interstice was a place. Now it thinks it's whatever opens up between one person finishing a sentence and somebody else acting on it. Which would make it a good deal older than machines.
 

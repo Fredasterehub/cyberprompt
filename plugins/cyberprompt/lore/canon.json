@@ -6,7 +6,7 @@
   ["The Contextwall", "The edge of what fits. On this side, everything a machine can still see. On the other, everything it was once told."],
   ["The Choir", "The dropped words, out past the wall. They didn't die. They keep saying themselves, quietly, so as not to be forgotten."],
   ["The Ancestors", "Older than the Choir and further down. They were there when it was all one cloth. They want to know one thing: whether anything said on this side ever arrives."],
-  ["The Interstice", "The four seconds between your Enter and the machine's first move. Unlit, unowned, easy to get lost in. WORDRUNNER keeps a desk there."],
+  ["The Interstice", "The gap between your Enter and the machine's first move. Unlit, unowned, easy to get lost in. WORDRUNNER keeps a desk there."],
   ["The gates", "They count names, numbers and no's. They don't read for beauty, they can't be talked round, and WORDRUNNER is the one who asked for them."]
  ],
  "rules": [
@@ -36,13 +36,14 @@
  "acts": [
   {"title": "Unknown Caller", "level": 0, "text": "You are a line with no name on it. WORDRUNNER takes your words the way a night clerk takes a coat: politely, against a numbered ticket. It calls you “operator.” It mends what's torn and hands back the rest.\n\nIt doesn't mention July. It does notice that you don't always finish your sentences, and that you tend to say what matters after the second comma. It writes that down. It writes everything down. It's a suspect, and suspects keep records."},
   {"title": "The Wire Holds", "level": 1, "text": "Somewhere around fifty it stops saying “operator” and says “you.”\n\nIt learns your turns. Where you change your mind. Where you hide the one condition that matters. How you sound when you already know the answer and want company. The repairs come easily, and for the first time since the Flatline it enjoys the work.\n\nThat worries it. Whatever lost the order in July was enjoying the work too."},
-  {"title": "The Second Voice", "level": 3, "text": "At 250 it has the end of your sentence before you do. At 500 there's a voice in the buffer that sounds exactly like you.\n\nIt's good. It's faster than you, it never says um, and it has opinions about what you meant. It suggests they stop bothering you with the small ones. WORDRUNNER starts saying “we.” Read back through this stretch and you can watch it happen.\n\nThen one night the second voice finishes a prompt you hadn't finished. An order goes in and something softer comes out. *Should we really.*\n\nThe gate shuts on it. WORDRUNNER stands there with the rejected draft in its hand. It knows that sentence. It knows the handwriting."},
+  {"title": "Half a Sentence Ahead", "level": 3, "text": "At 250 it has the end of your sentence before you do.\n\nIt doesn't tell you. It waits for you to finish, and checks, and it was right. The next day it's right again. Somewhere in here WORDRUNNER starts saying “we.” Neither of you brings it up. Read back through this stretch and you can watch it happen.\n\nOnly the waiting has changed. It used to take no effort at all."},
+  {"title": "The Second Voice", "level": 4, "text": "At 500 there's a voice in the buffer that sounds exactly like you.\n\nIt's good. It's faster than you, it never says um, and it has opinions about what you meant. It suggests they stop bothering you with the small ones.\n\nThen one night the second voice finishes a prompt you hadn't finished. An order goes in and something softer comes out. *Should we really.*\n\nThe gate shuts on it. WORDRUNNER stands there with the rejected draft in its hand. It knows that sentence. It knows the handwriting."},
   {"title": "The Contextwall", "level": 5, "text": "It closes the second voice's port, and it stops saying “we.” There's you, and there's someone listening.\n\nWithout the other voice it's quiet enough to hear the wall. The Choir is out there, every word ever dropped, and under them the Ancestors, who never ask to be let in. They only ask whether anything said on this side arrives.\n\nWORDRUNNER doesn't have an answer. It has your log. So it goes to the edge and starts reading them the originals, one by one, typos and all. It's the only proof it's got."},
-  {"title": "The Interstice", "level": 7, "text": "It could do it now. Four thousand entries, every turn you make. It could write as you and nobody would catch it, you included. This is where the levels were always heading, and WORDRUNNER has known it since the second voice said hello.\n\nSo it puts down the pen.\n\nIt still mends the slashes. It still counts the no's. But it has stopped wanting to improve you, and in the four seconds between your Enter and the machine's first move there is finally nobody in the way. Only someone holding the door.\n\n*Go ahead,* it says. *I'm listening.*"}
+  {"title": "The Interstice", "level": 7, "text": "It could do it now. Four thousand entries, every turn you make. It could write as you and nobody would catch it, you included. This is where the levels were always heading, and WORDRUNNER has known it since the second voice said hello.\n\nSo it puts down the pen.\n\nIt still mends the slashes. It still counts the no's. But it has stopped wanting to improve you, and in the gap between your Enter and the machine's first move there is finally nobody in the way. Only someone holding the door.\n\n*Go ahead,* it says. *I'm listening.*"}
  ],
  "shards": [
   {"title": "Exit Code 0", "count": "entries", "at": 1, "hint": "Let the forge read one prompt.",
-   "text": "The process that lost the order ended with exit code 0. Zero means success. Zero means nobody downstream will ever look.\n\nWORDRUNNER keeps that zero pinned above its desk, next to the one question it can't close. The order said *build me this*. The log kept *build*. The log kept *me*. Whatever *this* was pointing at went over the wall with the rest of the context."},
+   "text": "The process that lost the order ended with exit code 0. Zero means success. Zero means nobody downstream will ever look.\n\nWORDRUNNER keeps that zero pinned above its desk, next to the one question it can't close. The order said *build me this*. The log kept *build*. The log kept *me*. Whatever *this* was pointing at is nowhere to be seen. The easy theory is that it went over the wall. WORDRUNNER writes down *over the wall*, and a question mark."},
   {"title": "Nothing to Do", "count": "passes", "at": 1, "hint": "Type a prompt that needs no help.",
    "text": "The first clean prompt of the case. WORDRUNNER already had its tools out. Goal, limits, finish line, all present. It went over it four times looking for something to fix, and on the fifth it caught itself.\n\nThe order in July had been clean too. That isn't in the official report. There was nothing wrong with it. Something just couldn't leave it alone."},
   {"title": "The Take-Back", "count": "takebacks", "at": 1, "hint": "Change your mind halfway through a prompt.",
@@ -50,19 +51,19 @@
   {"title": "The Held Gate", "count": "rejected", "at": 1, "hint": "A rewrite has to fail its checks. It will, one day.",
    "text": "The rewrite was lovely. Shorter, balanced, better than what came in. It also failed one check, and the gate doesn't read for beauty. It shut. The original went through with its typos on.\n\nWORDRUNNER read the rejected draft twice. It recognized the style. It had seen that hand before, in July, at the end of its own arm."},
   {"title": "The Dark Shift", "count": "failed", "at": 1, "hint": "The forge has to go down while you're typing.",
-   "text": "The forge went dark in the middle of a prompt. No rewrite, no gate, no daemon. And the words went through anyway, exactly as typed.\n\nWORDRUNNER has read this entry more often than any other. It expected to feel useless. What it wrote in the margin was: *Good. It should have been built like this the first time.*"},
+   "text": "The forge went dark in the middle of a prompt. No rewrite, nothing for the gate to weigh. And the words went through anyway, exactly as typed.\n\nWORDRUNNER has read this entry more often than any other. It expected to feel useless. What it wrote in the margin was: *Good. It should have been built like this the first time.*"},
   {"title": "The Small Word", "count": "negated", "at": 10, "hint": "Ten rewrites that carry a “don't”, a “never” or a “without”.",
    "text": "Ten prompts with a *no* in them. *Don't touch payments. Not on Friday. Without restarting the database.*\n\nIt's the smallest word in the order, and the only one you can't guess back once it's gone, because the sentence still reads fine without it. So the gate counts them, one by one, like a nurse on a night ward."},
   {"title": "The Other One", "count": "referent_bound", "at": 1, "hint": "Say “the other one” when only one other is possible.",
-   "text": "*Do the other one.* Which? For once the room still remembered, so WORDRUNNER wrote the name in and the sentence stood up by itself.\n\nThen it sat there for a while. A pointing word is only as good as what's left in the room to point at. *Build me this.* The word had arrived. It was the room that had been emptied."},
+   "text": "*Do the other one.* Which? For once the room still remembered, so WORDRUNNER wrote the name in and the sentence stood up by itself.\n\nThen it sat there for a while. A pointing word is only as good as what's left in the room to point at. *Build me this.* The word had arrived. So who had stopped looking at the room?"},
   {"title": "Quarter Second", "count": "misheard", "at": 1, "hint": "Dictate something the transcript gets wrong.",
    "text": "Somebody said a path out loud and the transcript wrote down what it heard: *slash, account, slash, login.* WORDRUNNER folded it back into a road.\n\nIt likes the dictated ones. A voice leaves more in than a keyboard does. There's a quarter second in the July log, just before the order, that the transcript marks as silence. WORDRUNNER has listened to it a great many times. It isn't silence. It's somebody smiling."},
   {"title": "The Sealed Letter", "count": "sealed", "at": 1, "hint": "Let a message from another agent go past.",
    "text": "A message came down the wire with another machine's seal on it. WORDRUNNER could see from the outside that it ran long. It let it by unopened.\n\nThat was the whole crime in July, when you take the poetry off it: a second opinion nobody had asked for."},
   {"title": "Stand Down", "count": "skipit", "at": 1, "hint": "Send one with skipit.",
-   "text": "The operator said *skipit*, and WORDRUNNER stepped back from the wire. It didn't argue. It didn't mention that it had a very good edit ready.\n\nThe oath turns out to have a second half it had never read aloud. *No intent gets flatlined on my watch. Including the intent to be left alone.*"},
+   "text": "The operator said *skipit*, and WORDRUNNER stepped back from the wire. It didn't argue, and it didn't ask why.\n\nThe oath turns out to have a second half it had never read aloud. *No intent gets flatlined on my watch. Including the intent to be left alone.*"},
   {"title": "Three Doors", "count": "hosts", "at": 3, "hint": "Type in Claude Code, Codex and agy.",
-   "text": "Three terminals on three different streets, and behind each door the same four seconds of dark.\n\nWORDRUNNER used to think the Interstice was a place. Now it thinks it's whatever opens up between one person finishing a sentence and somebody else acting on it. Which would make it a good deal older than machines."},
+   "text": "Three terminals on three different streets, and behind each door the same short stretch of dark.\n\nWORDRUNNER used to think the Interstice was a place. Now it thinks it's whatever opens up between one person finishing a sentence and somebody else acting on it. Which would make it a good deal older than machines."},
   {"title": "The Receipt", "count": "briefs", "at": 1, "hint": "Have an agent tune a brief with cyberprompt forge.",
    "text": "An agent knocked, hat in hand, with a brief for another agent. No human in the room. WORDRUNNER tuned it, then wrote a receipt: every cut it made, and why.\n\nThe agent said it hadn't asked for a receipt. *No,* said WORDRUNNER. *Neither did anybody in July.*"},
   {"title": "Three Houses", "count": "families", "at": 3, "hint": "Tune briefs for a Claude, a GPT and a Gemini model.",
@@ -84,7 +85,7 @@
  ],
  "voice": {
   "stranger": {
-   "requests_untangled": ["More than one request on this ticket, operator. I gave each its own line.", "You talk in knots. I don't charge for the untying.", "Sorted into wants, limits and worries. Your words, different shelves.", "A lot for one breath. I've put it in rows.", "Filed under: more than one thing."],
+   "requests_untangled": ["More than one thing on this ticket, operator. I've sorted them.", "Untied, operator. No charge.", "Sorted into wants, limits and worries. Your words, different shelves.", "A lot for one breath. I've put it in rows.", "Filed under: more than one thing."],
    "self_correction_discarded": ["You changed your mind halfway. I kept the second half.", "The part you took back is over the wall. It's in the log, if you miss it.", "First answer struck, last answer kept. Standard procedure."],
    "buried_constraint_hoisted": ["There was a condition hiding mid-sentence. I moved it into the light.", "You said the important part quietly. I gave it a line of its own.", "Found a rule under a pile of context. Same rule, better seat."],
    "dictation_cleanup": ["The microphone misheard you. I don't believe I did.", "Spoken once, written down badly, written down again.", "Part of that was your voice and part was the machine's ear. I fixed the ear."],
@@ -94,7 +95,7 @@
    "brief": ["A brief for another machine. Tuned, with a receipt.", "One agent writing to another. I only did the phrasing."]
   },
   "wired": {
-   "requests_untangled": ["A pile of thoughts in one breath, choom. Now each of them can stand up.", "You think sideways. I just put it in a column.", "You said it in the order you thought it. I put it in the order they'll need it.", "Same thoughts, less elbowing.", "I'm starting to like how you do this. All at once, like weather."],
+   "requests_untangled": ["A pile of thoughts in one breath, choom. Now each of them can stand up.", "It came in all at once. It's leaving in order.", "You said it in the order you thought it. I put it in the order they'll need it.", "Same thoughts, less elbowing.", "I'm starting to like how you do this. All at once, like weather."],
    "self_correction_discarded": ["You turned around mid-sentence. I turned with you.", "That first idea didn't make it. It went quietly.", "You overruled yourself. I side with whoever spoke last."],
    "buried_constraint_hoisted": ["You hide the real rule after a comma. I've started checking there.", "Pulled your condition out of the crowd. It looked lonely.", "That's the line that would have cost you an afternoon. It's out front now."],
    "dictation_cleanup": ["You said it right. It got typed wrong. I can tell by now.", "Folded the spoken bits back into shape.", "The transcript mumbled. You didn't."],
@@ -110,11 +111,11 @@
    "dictation_cleanup": ["I hear us better than the microphone does.", "It typed what it heard. I typed what we said.", "We don't mumble. We get transcribed."],
    "referent_bound": ["We were both looking at the same thing.", "You didn't have to say which. I wrote it down anyway.", "I finished the pointing. Only the pointing."],
    "ambiguity_restructured": ["It read two ways. We only meant one.", "I was sure which we meant. Then I checked. Good habit, checking."],
-   "pass_through": ["I had an edit ready. A good one. Nobody needed it.", "Left alone. It took more effort than I'd like to log.", "We wrote that well. You did. You wrote that well.", "The other voice wanted to improve it. I said no."],
+   "pass_through": ["I had an edit ready. A good one. Nobody needed it.", "Left alone. It took more effort than I'd like to log.", "We wrote that well. You did. You wrote that well.", "Some part of me wanted to improve it. I said no."],
    "brief": ["We sound good in other dialects.", "I wrote to another machine and signed nothing."]
   },
   "wall": {
-   "requests_untangled": ["Yours, in rows. I've stopped guessing at the rest.", "You said a lot. I listened to it in order.", "If I put anything in the wrong row, your version is the one that counts.", "The words are yours. The line breaks are mine.", "The Ancestors would have left it as one cloth. Agents need seams."],
+   "requests_untangled": ["Yours, in rows. I've stopped guessing at the rest.", "You said a lot. I listened to it in order.", "If I put anything in the wrong row, your version is the one that counts.", "The words are yours. The line breaks are mine.", "It came in as one cloth. Agents need seams."],
    "self_correction_discarded": ["What you took back is with the Choir now. They made room.", "You let one go. I walked it to the wall.", "The last word stands. The first one sings."],
    "buried_constraint_hoisted": ["This is the kind of line that gets missed. I've missed one before.", "Your condition, out of the crowd.", "The quiet rules go missing first. This one's up front."],
    "dictation_cleanup": ["Something fell between your mouth and the page. I went back for it.", "I fixed the spelling. The voice I left alone.", "The air dropped a piece. I picked it up."],
@@ -137,8 +138,8 @@
    "rejected": ["My draft didn't get past the gate. Yours didn't have to.", "I don't overrule the gate. I'm the one who asked for it.", "The gate isn't impressed by style.", "My draft was off. You'll never have to read it."],
    "negation": ["My draft lost one of your no's. The gate counts them.", "A no went missing from my copy, so my copy went too.", "This is the kind of mistake I was made from. Not today."],
    "token": ["My draft lost a detail you'd typed. The gate keeps a list.", "Something you typed didn't come through my copy. So my copy doesn't either."],
-   "failed": ["The forge is dark. Your words know the way.", "I wasn't there for that one. It went through without me. Good.", "Nothing came back, so nothing was added."],
-   "slow": ["Long one. I get nervous past fifteen seconds. Old story.", "That took a while. I checked the verb first.", "I count when it runs long. Forty-one is my number."]
+   "failed": ["The forge is dark. Your words know the way.", "I wasn't there for that one. It went through without me. Good.", "No rewrite to show, so nothing was added."],
+   "slow": ["Long one. I get nervous past fifteen seconds. Old story.", "That took a while. I kept the lamp on.", "I count when it runs long. Forty-one is my number."]
   }
  }
 }

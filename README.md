@@ -181,7 +181,7 @@ python3 harness/eval.py brief --for opus
 
 ## ▸ The daemon
 
-WORDRUNNER.EXE works the four seconds between your Enter and the machine's first move. The first line it prints is
+WORDRUNNER.EXE works the gap between your Enter and the machine's first move. The first line it prints is
 always the plain fact. Then it says one thing about it:
 
 ```
@@ -207,7 +207,7 @@ and dark nights included.
 
 It's also a suspect. One night in July an order went in, *build me this*, and forty-one seconds later *should we really
 build this?* came out. The daemon was there. Twenty shards of that night are missing, and each one turns up when
-something real happens at your keyboard: the first time you change your mind, the first rewrite a check blocks, the
+something real happens: the first time you change your mind, the first rewrite a check blocks, the
 first message it leaves sealed.
 
 | | |
@@ -217,7 +217,7 @@ first message it leaves sealed.
 | `cyberprompt lore story` | The story so far |
 | `LORE=quiet` / `LORE=off` | Facts only / no daemon at all, in `~/.cyberprompt/config` |
 
-It's a story over a log file. The daemon doesn't learn from you, and the model doing your work never sees it.
+It's a story over a log file. The daemon doesn't learn from you, and none of it is ever added to your prompts.
 [Read the case file on the web](https://fredasterehub.github.io/cyberprompt/lore.html), or
 [all of it at once](plugins/cyberprompt/skills/cyberprompt/references/lore.md), ending included.
 
