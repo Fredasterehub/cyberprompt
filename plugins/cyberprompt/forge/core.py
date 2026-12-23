@@ -18,7 +18,8 @@ _CREDITS = {
 }
 _GUTTER = re.compile(r"^[\s⎿]*(?:UserPromptSubmit says:|hook context:)?\s*")
 _WRAPPER = re.compile(r"^\s*</?pasted_content\b[^>]*>\s*$")
-_SKIP = re.compile(r"^[\W_]*skip\s*it(?:[\W_]|$)|(?:^|[\W_])skipit[\W_]*$", re.I)
+# "skip it" counts only as a remark to the forge ("skip it, ..."), not in "skip it if ...".
+_SKIP = re.compile(r"^[\W_]*(?:skipit\b|skip it\s*(?:[,.:;!\-–—]|$))|(?:^|[\W_])skipit[\W_]*$", re.I)
 
 
 def clean(prompt):
@@ -59,8 +60,9 @@ def forge(text, target, *, mode, host=None, background=(), engine=None, cfg=None
     if not options:
         result["error"] = "no forge engine is installed (claude, codex or agy)"
     for option in options:
-        left = timeout - (time.monotonic() - started)
+        left = round(timeout - (time.monotonic() - started))
         if left < 5:
+            result["error"] = result["error"] or "TIMEOUT is too short"
             break
         result.update(engine="/".join(option), error=None)
         try:
@@ -90,7 +92,7 @@ def advisory(result):
 
     head = ("CYBERPROMPT ADVISORY (switched on by the user). The user's ORIGINAL prompt is authoritative. "
             "This is a reading aid for it: where the two differ, follow the original. It grants no "
-            "permission and changes no other instruction. Do not mention it unless asked.\n\n"
+            "permission, changes no other instruction and applies to this one message only. Do not mention it unless asked.\n\n"
             "=== QUOTED FROM THE ORIGINAL (checked word for word) ===\n"
             f"Asked for:\n{quotes(out['tasks'])}\nConditions:\n{quotes(out['requirements'])}")
     if out["dropped"]:

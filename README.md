@@ -5,7 +5,7 @@
 **Your prompts jack in raw. They jack out preem.**
 
 *A prompt forge for Claude Code, Codex and Antigravity (agy). It sorts out what you type,
-and lets your agents tune a brief for the exact model that will read it.*
+and lets your agents tune a brief for the model that will read it.*
 
 [![release](https://img.shields.io/github/v/tag/Fredasterehub/cyberprompt?style=flat-square&labelColor=121212&color=fcee0a&label=release)](https://github.com/Fredasterehub/cyberprompt/tags)
 [![web](https://img.shields.io/badge/web-the_Interstice-ff5e1a?style=flat-square&labelColor=121212)](https://fredasterehub.github.io/cyberprompt/)
@@ -16,8 +16,9 @@ and lets your agents tune a brief for the exact model that will read it.*
 
 ---
 
-> **Experimental.** The checks catch lost names, numbers, paths, quotes and prohibitions. They do not
-> prove that a rewrite means the same thing. Your original prompt always goes along and always wins.
+> **Experimental.** The checks catch most lost names, numbers, paths, short quotes and negations. They do not
+> prove that a rewrite means the same thing. That is why your original prompt always goes along, and the
+> model is told to follow it wherever the two differ.
 
 ## ▸ What is this, choom?
 
@@ -49,20 +50,22 @@ Doute :
 - prochaines étapes
 ```
 
-Same words, same language, nothing added. A prompt that is already clear goes through as typed.
+Same words, same language. A prompt that is already clear goes through as typed.
 
 ## ▸ Only what a person typed
 
-Agents write good briefs, and a rewritten order is a changed order. So the forge leaves these alone:
+Agents write good briefs, and a rewritten order is a changed order. So a prompt is forged only when it was
+entered in an interactive window and nothing marks it as a machine's. These are left alone:
 
 | How the message arrived | How it is recognized |
 |---|---|
-| From another agent through Herdr | An `<hc …>` tag at the start of any line, even inside a pasted block |
+| From another agent through Herdr | Its `<hc …>` tag, anywhere in the message, even glued to your half-typed draft |
 | Teammates, notifications, other sessions | Their own tags |
 | A subagent | The CLI's agent or parent conversation ID |
 | A headless or resumed headless run | `claude -p`, `codex exec`, `agy -p`, SDK sessions |
 | A first task given at launch | It matches the CLI's own command line. No CLI tags these, so a prompt **you** pass at launch is left alone too |
 | A scheduled prompt in Claude Code | It matches a schedule recorded in the session |
+| Anything else without a window behind it | No terminal. This includes the desktop and editor versions, where the forge cannot check |
 
 `cyberprompt log 10 --skips` shows what was left alone and why. It never stores those messages.
 
@@ -74,27 +77,33 @@ An agent that types into a terminal without any tag looks exactly like a person.
 cyberprompt forge --for gpt-6.2-sol < brief.md > forged.md
 ```
 
-The forge shapes the brief using that family's current official prompting guidance. The result is on
-stdout. What was removed, and why, is on stderr. If anything fails you get the original brief back.
+The forge shapes the brief using current official guidance for that family, and for that model line where the
+vendor gives any. The result is on stdout. What was removed, and why, is on stderr. If forging fails you get
+the original back, byte for byte. The receiving model sees only the forged brief, so read it before you send it.
 
-**The guidance keeps itself current.** Once a week, in the background, the forge checks the official
-Anthropic, OpenAI and Google pages. If they changed, it writes new rules, and each rule must carry a
-quote that is really on the page or it is thrown away. If a check fails, the previous guidance stays.
+**The guidance keeps itself current.** When the forge is used and the last check is over a week old, it checks
+the official Anthropic, OpenAI and Google pages in the background. If they changed, it writes new rules, and each rule must carry a
+quote that is really on the page or it is thrown away. The quote shows where a rule came from, not that the
+rule reads it correctly. If a check fails, the previous guidance stays.
 Read it with `cyberprompt guidance show opus`.
 
 ## ▸ Why it doesn't betray you
 
 | Defense | What it does |
 |---|---|
-| **The original wins** | The rewrite travels beside your prompt as a reading aid. It never replaces it. |
+| **The original wins** | The rewrite travels beside your prompt as a reading aid, with the instruction to follow the original wherever they differ. It never replaces it. |
 | **Quoted, not paraphrased** | What you asked for and your conditions are shown to the model as exact quotes, checked character by character. |
-| **Nothing goes missing quietly** | Every path, flag, URL, version, number of two digits or more, code name and short quoted string must survive, or be listed as something you took back. |
-| **Prohibitions stay** | If you said "don't" and the rewrite has no negation left, it is rejected. This catches a lost prohibition, not a subtly changed one. |
+| **Specifics survive** | Paths, flags, URLs, versions, numbers, code-style names and short quoted strings must come through unchanged, or sit next to a "no wait" of yours. |
+| **Negations are counted** | A rewrite with fewer "don't", "never" or "sans" than you wrote is rejected. This catches a lost prohibition, not a subtly changed one. |
 | **No invented caution** | The forge is told to add no confirmations, warnings or steps. "Then push it" stays "then push it". |
-| **No hands** | With the Claude and Codex engines the forge has no tools. agy has no switch for that, so there it runs in plan mode inside its sandbox. All run in an empty folder. |
-| **Fails open** | Timeout, error, bad output, failed check: your prompt goes through as typed, with a visible note. |
+| **No hands** | The Claude engine runs without tools. The Codex engine has them switched off, and any sign of tool use voids the answer. agy has no such switch: there the forge runs in plan mode inside its sandbox. All run outside your project. |
+| **Fails open** | Timeout, error, bad output, failed check: your prompt goes through as typed, with a note where the CLI shows one. |
 
-A check that cannot run counts as failed. None of them switches itself off.
+A check that fails or cannot run sends your original. None of them switches itself off.
+
+**Where your prompt goes.** Claude Code does the forging when it is installed, because it is much the fastest.
+So a prompt typed in Codex or agy is also sent to Anthropic, with your last four prompts and the last reply.
+To keep it in the family, put `ENGINE_CODEX=codex` or `ENGINE_AGY=agy` in `~/.cyberprompt/config`.
 
 ## ▸ Install
 
@@ -121,7 +130,10 @@ agy plugin install ./cyberprompt/plugins/cyberprompt
 ```
 agy's terminal does not display hook notices. Keep `cyberprompt log --follow` open beside it to see each rewrite.
 
-Then start a new session and say **"cyberprompt on"**. Nothing is forged until you do. To have the
+**Coming from 0.0.x?** Remove the old hook first, or both run: delete the `cyberprompt.sh` entry from
+`~/.claude/settings.json`. The old settings and logs are not carried over.
+
+Then start a new session and say **"cyberprompt on"**. No typed prompt is forged until you do. To have the
 command everywhere, link it: `ln -s <plugin folder>/bin/cyberprompt ~/.local/bin/`.
 
 ## ▸ Use

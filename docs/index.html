@@ -262,7 +262,7 @@
   <h2>Why it doesn't betray you</h2>
   <div class="grid">
     <div class="card"><h3>Your words win</h3>
-    <p>The rewrite rides along as a reading aid. It never replaces what you typed. If the two ever disagree, your version wins.</p></div>
+    <p>The rewrite rides along as a reading aid. It never replaces what you typed. The model is told: if the two ever disagree, your version wins.</p></div>
     <div class="card"><h3>Your words, quoted</h3>
     <p>What you asked for and the conditions you set are shown to the model as exact quotes, checked letter by letter. No match, no rewrite.</p></div>
     <div class="card"><h3>Machine-checked</h3>
@@ -272,7 +272,7 @@
     <div class="card"><h3>Your agents can use it too</h3>
     <p>Before sending a task to another model, an agent can run <code>cyberprompt forge --for sol</code> and get its brief reshaped the way that model's maker recommends.</p></div>
     <div class="card"><h3>Keeps up on its own</h3>
-    <p>Once a week it checks the official Anthropic, OpenAI and Google prompting pages. When they change, it learns the new rules. Every rule has to quote the page it came from.</p></div>
+    <p>About once a week, while you use it, it checks the official Anthropic, OpenAI and Google prompting pages. When they change, it learns the new rules. Every rule has to quote the page it came from.</p></div>
     <div class="card"><h3>Speaks fluent dictation</h3>
     <p>"Port it to Python, no wait, Rust" ships Rust. Questions stay questions. "Maybe we should…" keeps its maybe. A word your mic butchered gets fixed only when there's exactly one thing it could have been.</p></div>
     <div class="card"><h3>Just enough memory</h3>
@@ -284,7 +284,7 @@
     <div class="card"><h3>One word stands it down</h3>
     <p>Say <code>skipit</code> at the start or end of a prompt and that one goes as typed, at no cost.</p></div>
     <div class="card"><h3>Fails open, always</h3>
-    <p>Timeout, API hiccup, garbage output: your prompt goes through exactly as you typed it, with a visible note.</p></div>
+    <p>Timeout, API hiccup, garbage output: your prompt goes through exactly as you typed it.</p></div>
   </div>
 </section>
 
@@ -308,9 +308,9 @@
      │               │                │                │                │                   │
      ▼ <span class="f">fail</span>          ▼ <span class="f">fail</span>           ▼ <span class="f">fail</span>           ▼ <span class="f">fail</span>           ▼ <span class="f">fail</span>              ▼ <span class="f">fail</span>
                <span class="s">YOUR PROMPT GOES THROUGH AS TYPED, WITH A NOTE</span></pre>
-  <p>Every file name, path, flag, version and number you typed must come out the
-  other side letter for letter, or be listed as something you took back. A check
-  that can't run counts as failed. None of them switches itself off.</p>
+  <p>File names, paths, flags, versions and numbers must come out the other side
+  letter for letter, unless they sit next to a "no wait" of yours. A check that
+  fails sends your original. None of them switches itself off.</p>
 </section>
 
 <section class="wrap install" id="install">
@@ -338,8 +338,8 @@
     </div>
   </div>
   <p class="sol-note"><b>Experimental.</b> Needs Python 3.9 or later and one signed-in CLI. Tested on Linux.
-  Claude Sonnet 5.6 does the forging when Claude Code is installed, otherwise the CLI you're in uses its own family.
-  Nothing is forged until you switch it on. Prompts are logged on your machine, in <code>~/.cyberprompt</code>.</p>
+  Claude Sonnet 5.6 does the forging when Claude Code is installed, so prompts typed in Codex or agy go to Anthropic too. One setting keeps them in the family.
+  No typed prompt is forged until you switch it on. Prompts are logged on your machine, in <code>~/.cyberprompt</code>.</p>
 </section>
 
 <section class="wrap lore">

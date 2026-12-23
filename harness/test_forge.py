@@ -4,6 +4,7 @@ Run:  python3 -m unittest discover -s harness        (from the repository root)
 """
 import json
 import os
+import pty
 import shutil
 import subprocess
 import sys
@@ -23,7 +24,7 @@ FR = ("le déploiement de la nuit est resté bloqué à moitié, remets la file 
       "préviens moi quand le backlog est entièrement vidé, sans redémarrer la base")
 CODE = ("corrige le script src/metrics/export.py pour que le flag --dry-run soit le défaut, "
         "sans changer la sortie existante ni les autres options du script")
-GOOD = "Remets la file de jobs en marche sans redémarrer la base."
+GOOD = "Remets la file de jobs en marche sans redémarrer la base. Préviens moi quand le backlog est entièrement vidé."
 
 
 def answer(text=GOOD, **kw):
@@ -83,15 +84,43 @@ class Scratch(unittest.TestCase):
         return subprocess.run([sys.executable, str(BIN), *args], input=text, capture_output=True,
                               text=True, env=clean, timeout=60)
 
-    def hook(self, prompt, host="claude", env=None, **payload):
+    def window(self, host, data, *argv, env=None, tty=True):
+        """Run the hook the way a CLI does: as its child, in a terminal or without one."""
+        exe = self.cli(host)
+        clean = {k: v for k, v in os.environ.items() if not k.startswith(("CLAUDE", "CYBERPROMPT"))}
+        clean.update(PATH=str(self.bin), HOME=str(self.dir), CYBERPROMPT_HOME=str(self.home), **(env or {}))
+        (self.dir / "in").write_text(json.dumps(data))
+        pid, fd = pty.fork() if tty else (os.fork(), None)
+        if pid == 0:
+            if not tty:
+                os.setsid()
+            os.dup2(os.open(self.dir / "in", os.O_RDONLY), 0)
+            for n, name in ((1, "out"), (2, "err")):
+                os.dup2(os.open(self.dir / name, os.O_WRONLY | os.O_CREAT | os.O_TRUNC), n)
+            os.execve(exe, [str(exe), *argv], clean)
+        code = os.waitstatus_to_exitcode(os.waitpid(pid, 0)[1])
+        if fd is not None:
+            os.close(fd)
+        self.assertEqual(code, 0, (self.dir / "err").read_text())
+        out = (self.dir / "out").read_text()
+        return json.loads(out) if out.strip() else None
+
+    def cli(self, host):
+        exe = self.dir / "clis" / host
+        if not exe.exists():
+            exe.parent.mkdir(exist_ok=True)
+            exe.write_text(f"#!{sys.executable}\nimport subprocess, sys\n"
+                           f"sys.exit(subprocess.run([sys.executable, {str(BIN)!r}, 'hook', {host!r}]).returncode)\n")
+            exe.chmod(0o755)
+        return exe
+
+    def hook(self, prompt, host="claude", env=None, argv=(), tty=True, **payload):
         if host == "agy":
             data = {"lastUserInput": prompt, "invocationNum": 0, "conversationId": "c", "modelName": "gemini-4-neon"}
         else:
             data = {"prompt": prompt, "session_id": "s", "model": "gpt-6.2-sol"}
         data.update(payload)
-        p = self.run_cli("hook", host, text=json.dumps(data), **(env or {}))
-        self.assertEqual(p.returncode, 0, p.stderr)
-        return json.loads(p.stdout) if p.stdout.strip() else None
+        return self.window(host, data, *argv, env=env, tty=tty)
 
     def called(self, name="claude"):
         path = self.bin / f"{name}.call"
@@ -113,7 +142,7 @@ class MachineMessagesPassUntouched(Scratch):
         forms = (f'<hc from="t2g5">{FR}</hc>', f'<hc from="t2g5" reach="hc send t2g5 when done or stuck">{FR}</hc>',
                  f"<hc>t9 worker is blocked. {FR}</hc>",
                  f'\n\n<pasted_content id="4fd2">\n<hc from="t2g5">{FR}\n{FR}</hc>\n</pasted_content id="4fd2">',
-                 f'an unfinished draft of mine\n<hc from="zero/t9">{FR}</hc>')
+                 f'an unfinished draft of mine\n<hc from="zero/t9">{FR}</hc>', f'han<hc from="t2jn cp-review">{FR}</hc>')
         for host in ("claude", "codex", "agy"):
             for text in forms:
                 with self.subTest(host=host, text=text[:40]):
@@ -134,12 +163,29 @@ class MachineMessagesPassUntouched(Scratch):
         self.assertUntouched(self.hook(FR, env={"CLAUDE_CODE_ENTRYPOINT": "sdk-cli"}), "headless")
         self.assertUntouched(self.hook(FR, env={"CLAUDE_CODE_SESSION_ATTENDED": "0"}), "headless")
 
-    def test_headless_codex_by_its_session_record(self):
+    def test_headless_runs_of_each_cli(self):
+        for host, argv in (("claude", ["-p", "x"]), ("codex", ["-C", "/tmp", "exec", "-"]), ("agy", ["--print=x"])):
+            self.assertUntouched(self.hook(FR, host, argv=argv), "headless", host)
+
+    def test_no_window_means_no_forging(self):
+        for host in ("claude", "codex", "agy"):
+            self.assertUntouched(self.hook(FR, host, tty=False), "unverified", host)
+
+    def test_codex_background_server(self):
+        """Codex windows share one server: its session record says who opened the session."""
         t = self.dir / "t.jsonl"
-        t.write_text(json.dumps({"type": "session_meta", "payload": {"source": "exec"}}) + "\n")
-        self.assertUntouched(self.hook(FR, "codex", transcript_path=str(t)), "headless", "codex")
-        t.write_text(json.dumps({"type": "session_meta", "payload": {"source": "cli"}}) + "\n")
-        self.assertIn("hookSpecificOutput", self.hook(FR, "codex", transcript_path=str(t)))
+
+        def served(source):
+            t.write_text(json.dumps({"type": "session_meta", "payload": {"source": source}}) + "\n")
+            return self.hook(FR, "codex", argv=["app-server"], tty=False, transcript_path=str(t))
+        self.assertUntouched(served("exec"), "headless", "codex")
+        self.assertUntouched(served("subagent"), "unverified", "codex")
+        (self.dir / "codex").write_text("input()")
+        window = subprocess.Popen([sys.executable, str(self.dir / "codex"), FR], stdin=subprocess.PIPE)
+        time.sleep(0.3)
+        self.assertUntouched(served("cli"), "launch-argument", "codex")
+        window.communicate(b"\n")
+        self.assertIn("hookSpecificOutput", served("cli"))
 
     def test_scheduled_prompt(self):
         t = self.dir / "t.jsonl"
@@ -148,28 +194,13 @@ class MachineMessagesPassUntouched(Scratch):
         self.assertUntouched(self.hook(FR, transcript_path=str(t)), "scheduled")
         self.assertIn("hookSpecificOutput", self.hook(FR + " merci", transcript_path=str(t)))
 
-    def test_real_process_launch_task_and_later_typing(self):
-        """A process named after each CLI runs the hook, as the real CLIs do."""
-        launcher = "import subprocess,sys; sys.exit(subprocess.run([sys.executable, {bin!r}, 'hook', {host!r}]).returncode)"
+    def test_launch_task_then_typing(self):
         for host in ("claude", "codex", "agy"):
-            exe = self.dir / host
-            exe.write_text(f"#!{sys.executable}\n" + launcher.format(bin=str(BIN), host=host))
-            exe.chmod(0o755)
-            key = "lastUserInput" if host == "agy" else "prompt"
-            env = {k: v for k, v in os.environ.items() if not k.startswith("CLAUDE")}
-            env.update(PATH=str(self.bin), CYBERPROMPT_HOME=str(self.home))
-
-            def fire(prompt, *argv):
-                (self.bin / "claude.call").unlink(missing_ok=True)
-                subprocess.run([str(exe), *argv], input=json.dumps({key: prompt, "model": "gpt-6"}), env=env,
-                               capture_output=True, text=True, check=True, timeout=60)
-                return self.called()
             with self.subTest(host=host):
-                self.assertIsNone(fire(FR, "--model", "x", FR))
-                self.assertEqual(self.log("skips.jsonl")[-1]["reason"], "launch-argument")
-                self.assertIsNotNone(fire(CODE, "--model", "x", FR), "typing after a launch task is a person's")
-        self.assertIsNone(fire(CODE, "-p", "something else"))
-        self.assertEqual(self.log("skips.jsonl")[-1]["reason"], "headless")
+                (self.bin / "claude.call").unlink(missing_ok=True)
+                self.assertUntouched(self.hook(FR, host, argv=["--model", "x", FR]), "launch-argument", host)
+                self.hook(CODE, host, argv=["--model", "x", FR])
+                self.assertIsNotNone(self.called(), "typing after a launch task is a person's")
 
     def test_skip_log_never_stores_the_message(self):
         self.hook(f'<hc from="t1">{FR}</hc>')
@@ -197,7 +228,8 @@ class ProvenanceRules(unittest.TestCase):
         self.assertEqual(self.reason("claude", ["claude", "  " + FR.replace(" ", "\n", 1) + "\n"]), "launch-argument")
 
     def test_talking_about_herdr_is_still_typing(self):
-        self.assertIsNone(provenance.machine_tag("why does my hook miss <hc from=...> messages? look into it"))
+        for text in ("why does my hook miss <hc from=...> messages? look into it", "Caveat: please keep the draft"):
+            self.assertIsNone(provenance.machine_tag(text))
 
 
 class PeopleGetForged(Scratch):
@@ -237,7 +269,7 @@ class PeopleGetForged(Scratch):
         self.assertIn("passthrough", out["systemMessage"])
 
     def test_off_recursion_short_and_shortcuts(self):
-        for out in (self.hook("trop court"), self.hook("/help " + FR), self.hook("!ls " + FR), self.hook("#note " + FR),
+        for out in (self.hook("trop court"), self.hook("/help " + FR), self.hook("!ls " + FR),
                     self.hook(FR, env={"CYBERPROMPT_BUSY": "1"})):
             self.assertIsNone(out)
         (self.home / "enabled.claude").unlink()
@@ -249,6 +281,9 @@ class PeopleGetForged(Scratch):
         for text in ("skipit", f"skipit {FR}", f"Skip it, {FR}", f"{FR}, skipit."):
             self.assertIn("skipit", self.hook(text)["systemMessage"], text)
         self.assertIsNone(self.called())
+        self.hook(f"skip it if the report is current, otherwise {FR}")
+        self.assertIsNotNone(self.called(), "an ordinary sentence")
+        (self.bin / "claude.call").unlink()
         self.hook(f"{FR} and skip it")
         self.assertIsNotNone(self.called(), "a trailing 'skip it' is ordinary English")
 
@@ -287,6 +322,17 @@ class PeopleGetForged(Scratch):
         self.config("MIN_CHARS=lots")
         self.assertIn("whole number", self.hook(FR)["systemMessage"])
 
+    def test_paths_and_headings_are_not_commands(self):
+        for text in (f"/srv/app is down, {FR}", f"# Plan\n{FR}"):
+            (self.bin / "claude.call").unlink(missing_ok=True)
+            self.hook(text)
+            self.assertIsNotNone(self.called(), text[:12])
+
+    def test_damaged_log_line_changes_nothing(self):
+        (self.home / "log.jsonl").write_text('{"half": \n{"x": "a\u2028b"}\n')
+        self.config("GUIDANCE_DAYS=0")
+        self.assertIn("2 XP", self.hook(FR)["systemMessage"])
+
     def test_config_is_data(self):
         self.config("GUIDANCE_DAYS=0", f"ENGINE=$(touch {self.dir}/pwned)")
         self.hook(FR)
@@ -300,7 +346,7 @@ class PeopleGetForged(Scratch):
 class Engines(Scratch):
     def test_falls_back_to_the_clis_own_family(self):
         self.stub("claude", answer(), rc=1)
-        self.stub("codex", answer("Relance la file de jobs sans redémarrer la base."))
+        self.stub("codex", answer("Relance la file de jobs sans redémarrer la base. Préviens moi quand le backlog est vidé."))
         self.assertIn("Relance", self.hook(FR, "codex")["hookSpecificOutput"]["additionalContext"])
         self.assertEqual(self.log()[-1]["engine"], "codex/gpt-6-luna/low")
         self.assertEqual(self.log("error.log")[-1]["rc"], 1)
@@ -316,8 +362,18 @@ class Engines(Scratch):
 
     def test_a_tool_using_forge_is_rejected(self):
         self.config("GUIDANCE_DAYS=0", "ENGINE=codex")
-        self.stub("codex", answer(), events=[{"type": "item.completed", "item": {"type": "command_execution"}}])
-        self.assertIn("used a tool", self.hook(FR)["systemMessage"])
+        for events in ([{"type": "item.completed", "item": {"type": "command_execution"}}, *CLEAN_EVENTS],
+                       [*CLEAN_EVENTS, {"type": "future.event"}], [{"type": "turn.failed"}]):
+            self.stub("codex", answer(), events=events)
+            self.assertIn("did something other", self.hook(FR)["systemMessage"])
+        self.stub("codex", answer(), events=[])
+        self.assertIn("did not finish", self.hook(FR)["systemMessage"])
+
+    def test_a_typed_prompt_never_reaches_a_third_company(self):
+        self.stub("claude", answer(), rc=1)
+        self.stub("codex", answer())
+        self.assertIn("failed", self.hook(FR, "agy")["injectSteps"][0]["systemMessage"]["metadata"]["user_markdown"])
+        self.assertIsNone(self.called("codex"))
 
 
 class Gates(unittest.TestCase):
@@ -369,14 +425,38 @@ class Gates(unittest.TestCase):
         self.rejects("substring", answer("Put it in transport.py", dropped=[
             {"source_quote": "client.py was replaced", "reason": "self_correction"}]), text)
 
+    def test_changed_tokens(self):
+        for original, brief in (("keep 50 rows", "keep 500 rows"), ("write to /dev/null", "write to /dev/nullish"),
+                                ("set --id=7 and --id=9", "set --id=8 and --id=9"), ("retry 3 times", "retry several times"),
+                                ("read '/README' and type 'gold'", "read the notes")):
+            self.rejects("dropped without", answer(brief), original)
+
+    def test_numbers_may_touch_their_unit(self):
+        for whole in ("1,204 orders at 09:14, 0.1% of 38", "ports 80,443 and items 1,2,3"):
+            self.assertEqual(gates.check(answer("a list: " + whole), whole), "rewrite")
+        self.rejects("dropped without", answer("1,205 orders"), "1,204 orders")
+        text = "wait up to 30min, it eats 6G, intro 10-15sec"
+        self.assertEqual(gates.check(answer("intro: 10-15sec\nwait: up to 30min\nit eats 6G"), text), "rewrite")
+        self.rejects("dropped without", answer("intro: 10-15sec\nwait: up to 300min\nit eats 6G"), text)
+
+    def test_drop_labels_must_be_earned(self):
+        def drop(quote, reason):
+            return [{"source_quote": quote, "reason": reason}]
+        self.rejects("nothing in the prompt corrects", answer("Publish.", dropped=drop("Do not touch it.", "self_correction")),
+                     "Do not touch it. Publish the page when the build is green.")
+        self.rejects("dropped without", answer("Note its size.", dropped=drop("sample.txt", "duplicate")),
+                     "List sample.txt and note its size.")
+        self.rejects("negation", answer("Publish sample.txt. Do not change the draft."),
+                     "Do not publish sample.txt; do not change the draft.")
+
     def test_dropping_is_bounded(self):
         self.rejects("too much", answer("ok", dropped=[{"source_quote": FR, "reason": "duplicate"}]))
         self.rejects("counterproductive", answer(dropped=[
             {"source_quote": "sans redémarrer la base", "reason": "counterproductive_for_target"}]))
 
     def test_lost_prohibition(self):
-        self.rejects("prohibition", answer("Remets la file de jobs en marche et redémarre la base."))
-        self.rejects("prohibition", answer("Clean the folder and delete the backups"),
+        self.rejects("negation", answer("Remets la file de jobs en marche et redémarre la base."))
+        self.rejects("negation", answer("Clean the folder and delete the backups"),
                      "clean the folder but don't delete the backups")
 
     def test_quotes_use_the_submitted_text_and_tokens_the_cleaned_one(self):
@@ -442,6 +522,22 @@ class AgentsForgeBriefs(Scratch):
         self.assertIn("UNCHANGED", p.stderr)
         self.assertEqual(self.run_cli("forge", "--strict", "--for", "neon", text=self.BRIEF).returncode, 3)
 
+    def test_any_failure_returns_the_exact_bytes(self):
+        exact = b"Fix src/app.py.\r\nNo newline at the end"
+        path = self.dir / "brief.md"
+        path.write_bytes(exact)
+
+        def run():
+            env = {**os.environ, "PATH": str(self.bin), "CYBERPROMPT_HOME": str(self.home)}
+            out = subprocess.run([sys.executable, str(BIN), "forge", "--for", "opus", "--file", str(path)], capture_output=True, env=env)
+            self.assertEqual((out.stdout, out.returncode), (exact, 0), out.stderr)
+        self.stub("claude", PASS)
+        run()
+        self.stub("claude", answer(), rc=1)
+        run()
+        self.config("MIN_CHARS=lots")
+        run()
+
     def test_removals_are_reported(self):
         text = "Fix src/app.py. Double-check your work twice."
         self.stub("claude", answer("Fix src/app.py.", rewrite_warrant="shaped_for_target", dropped=[
@@ -458,6 +554,8 @@ class Guidance(unittest.TestCase):
     RULE = {"applies_to": "All", "rule": "Say what done looks like so it does not stop early.",
             "source_quote": "Tell the model what done looks like, because it otherwise stops early", "source_url": "u"}
 
+    NINE = [dict(rule, rule=f"{rule['rule']} ({n})") for n, rule in enumerate([RULE] * 9)]
+
     def setUp(self):
         self.home = Path(tempfile.mkdtemp())
         self.addCleanup(shutil.rmtree, self.home)
@@ -467,7 +565,7 @@ class Guidance(unittest.TestCase):
 
     def test_families(self):
         for model, fam in (("claude-opus-5-6", "claude"), ("sonnet", "claude"), ("gpt-6.3-astra", "gpt"), ("sol", "gpt"),
-                           ("gemini-4-neon-high", "gemini"), ("carbon", "gemini"), ("llama", None)):
+                           ("gemini-4-neon-high", "gemini"), ("carbon", "gemini"), ("gemini-4-opus", "gemini"), ("llama", None)):
             self.assertEqual(guidance.family(model), fam)
 
     def test_shipped_guidance_is_real_and_targeted(self):
@@ -493,14 +591,26 @@ class Guidance(unittest.TestCase):
         text, _ = self._refresh([{**self.RULE, "source_quote": "invented support for this rule, not on the page"}] * 20)
         self.assertIn("failed", text)
         self.assertEqual(guidance.load("gpt"), before)
-        self.assertEqual(self._refresh([self.RULE] * 9)[1], 1)
+        self.assertEqual(self._refresh(self.NINE)[1], 1)
         self.assertEqual(len(guidance.load("gpt")["rules"]), 9)
-        self.assertEqual(self._refresh([self.RULE] * 9), ("unchanged", 0))
+        self.assertEqual(self._refresh(self.NINE), ("unchanged", 0))
+
+    def test_damaged_copy_never_replaces_the_shipped_one(self):
+        shipped = guidance.load("gpt")
+        (self.home / "guidance").mkdir()
+        for bad in ("{", '{"rules": [{"rule": "x"}], "captured": "2099-01-01T00:00:00", "digest": "d"}', "[]"):
+            (self.home / "guidance" / "gpt.json").write_text(bad)
+            self.assertEqual(guidance.load("gpt"), shipped)
+
+    def test_redirects_must_stay_official(self):
+        with self.assertRaises(ValueError):
+            guidance._StayOfficial(["platform.claude.com"]).redirect_request(None, None, 302, "", {}, "https://evil.example/x")
 
     def test_schedule(self):
         now = time.time()
-        self.assertEqual(guidance.due(7, now), list(guidance.FAMILIES))
-        self._refresh([self.RULE] * 9)
+        self.assertEqual(guidance.due(7, now), [], "guidance that just shipped is not due")
+        self.assertEqual(guidance.due(7, now + 30 * 86400), list(guidance.FAMILIES))
+        self._refresh(self.NINE)
         self.assertNotIn("gpt", guidance.due(7, now))
         self.assertIn("gpt", guidance.due(7, now + 8 * 86400))
 

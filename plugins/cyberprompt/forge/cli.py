@@ -2,10 +2,15 @@
 import argparse
 import json
 import os
+import re
 import sys
 import time
 
 from . import VERSION, core, engines, guidance, hosts, lore, provenance, store
+
+
+_COMMAND = re.compile(r"\s*(?:!|/[\w:.-]+(?:\s|$))")  # "/name ..." is a command, "/srv/app is down" is not
+_CONTROL = re.compile(r"[\x00-\x08\x0b-\x1f\x7f-\x9f]")
 
 
 def _say(host, **kw):
@@ -30,14 +35,15 @@ def _hook(host):
         return _quiet(host)
     session = payload.get("session_id") or payload.get("conversationId")
     source = (hosts.first_row(path).get("payload") or {}).get("source") if host == "codex" else None
+    proc = provenance.host_process(host)
     reason = provenance.machine_reason(
         host, prompt, payload=payload, env=os.environ, transcript=rows,
-        source=source if isinstance(source, str) else None, proc=provenance.host_process(host))
+        source=source if isinstance(source, str) else None, proc=proc)
     if reason:
         store.append("skips.jsonl", {"host": host, "session": session, "reason": reason, "chars": len(prompt)})
         return _quiet(host)
 
-    if prompt.lstrip()[0] in "/!#":
+    if _COMMAND.match(prompt):
         return _quiet(host)
     if core.wants_skip(prompt):
         store.append("skips.jsonl", {"host": host, "session": session, "reason": "skipit", "chars": len(prompt)})
@@ -46,7 +52,7 @@ def _hook(host):
     if len(core.clean(prompt)) < int(cfg["MIN_CHARS"]):
         return _quiet(host)
 
-    result = core.forge(prompt, hosts.target_model(host, payload, rows), mode="human", host=host, cfg=cfg,
+    result = core.forge(prompt, hosts.target_model(host, payload, rows, proc["argv"] if proc else ()), mode="human", host=host, cfg=cfg,
                         background=hosts.history(host, rows, prompt, int(cfg["HISTORY_TURNS"])))
     context, whole = core.advisory(result) if result["disposition"] == "rewrite" else (None, False)
     if result["disposition"] == "rewrite" and context is None:
@@ -77,7 +83,8 @@ def cmd_hook(args):
 
 
 def cmd_forge(args):
-    text = open(args.file, encoding="utf-8").read() if args.file else sys.stdin.read()
+    raw = open(args.file, "rb").read() if args.file else sys.stdin.buffer.read()
+    text = raw.decode("utf-8")
     if not text.strip():
         print("cyberprompt: the brief is empty", file=sys.stderr)
         return 2
@@ -85,22 +92,29 @@ def cmd_forge(args):
         print(f"cyberprompt: cannot tell which family {args.target!r} belongs to; name a Claude, GPT or Gemini model",
               file=sys.stderr)
         return 2
-    cfg = store.config()
-    result = core.forge(text, args.target, mode="brief", cfg=cfg,
-                        engine=engines.parse(args.engine) if args.engine else None)
-    core.record(result)
-    guidance.refresh_in_background(int(cfg["GUIDANCE_DAYS"]))
+    engine = engines.parse(args.engine) if args.engine else None
+    result = {"disposition": "failed", "target": args.target, "engine": None, "ms": 0, "text": text}
+    try:
+        cfg = store.config()
+        result = core.forge(text, args.target, mode="brief", cfg=cfg, engine=engine)
+        core.record(result)
+        guidance.refresh_in_background(int(cfg["GUIDANCE_DAYS"]))
+    except Exception as e:  # the caller still gets a usable brief
+        result.setdefault("error", str(e) or type(e).__name__)
+        print(f"cyberprompt: {type(e).__name__}: {e}", file=sys.stderr)
     ok = result["disposition"] in ("rewrite", "pass_through")
-    out = result["output"] if ok else {}
+    dropped = result["output"]["dropped"] if ok else []
     if args.json:
         keys = ("disposition", "target", "engine", "ms", "error", "text")
-        print(json.dumps({**{k: result[k] for k in keys}, "dropped": out.get("dropped", [])}, ensure_ascii=False))
+        print(json.dumps({**{k: result.get(k) for k in keys}, "dropped": dropped}, ensure_ascii=False))
     else:
-        sys.stdout.write(result["text"] if result["text"].endswith("\n") else result["text"] + "\n")
+        forged = result["disposition"] == "rewrite"
+        sys.stdout.buffer.write((result["text"].rstrip("\n") + "\n").encode() if forged else raw)
+        sys.stdout.flush()
         state = {"rewrite": "forged", "pass_through": "already fits, unchanged"}.get(
-            result["disposition"], f"UNCHANGED, {result['error']}")
+            result["disposition"], f"UNCHANGED, {result.get('error')}")
         print(f"cyberprompt: {state} for {args.target} ({result['engine']}, {result['ms'] / 1000:.1f} s)", file=sys.stderr)
-        for d in out.get("dropped", []):
+        for d in dropped:
             print(f"  removed ({d['reason']}): {d['source_quote']}", file=sys.stderr)
     return 0 if ok or not args.strict else 3
 
@@ -121,7 +135,9 @@ def cmd_status(_args):
     print(f"  {len(log)} forged or checked, {len(store.rows('skips.jsonl'))} left alone")
     for fam in guidance.FAMILIES:
         g = guidance.load(fam)
-        print(f"  guidance {fam:7}" + (f"{g['captured'][:10]}, {len(g['rules'])} rules" if g else "missing"))
+        last = guidance.last_result(fam)
+        print(f"  guidance {fam:7}" + (f"{g['captured'][:10]}, {len(g['rules'])} rules" if g else "missing")
+              + (f"; last check {last}" if last else ""))
     return 0
 
 
@@ -133,7 +149,7 @@ def _follow():
         rows = store.rows("log.jsonl")
         for r in rows[seen:]:
             print(f"\n{r['ts'][11:19]} {r['host'] or 'agent'} → {r['target']}  {r['disposition']}\n"
-                  f"{r['optimized'] or r['error'] or 'used as typed'}", flush=True)
+                  + _CONTROL.sub("", r["optimized"] or r["error"] or "used as typed"), flush=True)
         seen = len(rows)
         time.sleep(1)
 
@@ -154,11 +170,12 @@ def cmd_guidance(args):
         for t in args.names or guidance.FAMILIES:
             print(guidance.text_for(t) or f"no guidance for {t}", end="\n\n")
         return 0
-    names = guidance.due(int(store.config()["GUIDANCE_DAYS"])) if args.due else (args.names or guidance.FAMILIES)
+    days = int(store.config()["GUIDANCE_DAYS"]) if args.due else None
+    names = args.names or guidance.FAMILIES
     if set(names) - set(guidance.FAMILIES):
         print(f"cyberprompt: families are {', '.join(guidance.FAMILIES)}", file=sys.stderr)
         return 2
-    results = guidance.refresh_all(names, args.force, engines.parse(args.engine) if args.engine else None)
+    results = guidance.refresh_all(names, args.force, engines.parse(args.engine) if args.engine else None, days)
     for fam, text in results.items():
         print(f"{fam}: {text}")
     return 1 if any(t.startswith("failed") for t in results.values()) else 0

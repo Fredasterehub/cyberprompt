@@ -1,5 +1,6 @@
 """What differs between Claude Code, Codex and agy: input, history and output."""
 import json
+import os
 import re
 
 from .provenance import machine_tag
@@ -77,23 +78,21 @@ def _short(text, head, tail):
 
 def history(host, rows, prompt, turns):
     """The person's last few prompts and the last reply, to resolve "it" and "that"."""
-    said, reply = [], None
+    said = []
     for role, text in _turns(host, rows):
         text = text.strip()
-        if not text:
+        if not text or text == prompt.strip() or said[-1:] == [(role, text)]:
             continue
-        if role == "assistant":
-            reply = text
-        elif (text != prompt.strip() and text[0] not in "/!#" and not machine_tag(text)
-              and not text.startswith("# AGENTS.md") and said[-1:] != [text]):
-            said.append(text)
-    out = [{"role": "operator", "text": _short(t, 300, 180)} for t in said[-turns:]] if turns else []
-    if turns and reply:
-        out.append({"role": "assistant", "text": _short(reply, 480, 200)})
-    return out
+        if role == "operator" and (text[0] in "/!" or machine_tag(text) or text.startswith("# AGENTS.md")):
+            continue
+        said.append((role, text))
+    typed = [i for i, (role, _) in enumerate(said) if role == "operator"][-turns:] if turns else []
+    replies = [i for i, (role, _) in enumerate(said) if role == "assistant"][-1:] if turns else []
+    return [{"role": role, "text": _short(text, *((300, 180) if role == "operator" else (480, 200)))}
+            for i, (role, text) in enumerate(said) if i in typed or i in replies]
 
 
-def target_model(host, payload, rows):
+def target_model(host, payload, rows, argv=()):
     if host == "codex":
         return payload.get("model") or "gpt"
     if host == "agy":
@@ -102,14 +101,22 @@ def target_model(host, payload, rows):
         model = (r.get("message") or {}).get("model") if r.get("type") == "assistant" else None
         if model and model.startswith("claude"):
             return model
-    return "claude"
+    # First prompt of a session: what it was started with, else the saved default.
+    for flag, value in zip(argv, argv[1:]):
+        if flag == "--model":
+            return value
+    try:
+        with open(os.path.expanduser("~/.claude/settings.json"), encoding="utf-8") as f:
+            return json.load(f).get("model") or "claude"
+    except (OSError, ValueError, AttributeError):
+        return "claude"
 
 
 def is_new_agy_turn(payload, rows):
     """agy runs the hook before every model call; act only on a fresh user message."""
     if payload.get("invocationNum", 0) != 0:
         return False
-    kinds = [r.get("type") for r in rows if r.get("type") in ("USER_INPUT", "PLANNER_RESPONSE", "SYSTEM_MESSAGE")]
+    kinds = [r.get("type") for r in rows if r.get("type") in ("USER_INPUT", "PLANNER_RESPONSE")]
     return not kinds or kinds[-1] == "USER_INPUT"
 
 

@@ -13,7 +13,7 @@ except ImportError:  # Windows: appends are small and rare enough to go unlocked
 HOSTS = ("claude", "codex", "agy")
 DEFAULTS = {
     "ENGINE": "auto", "ENGINE_CLAUDE": "", "ENGINE_CODEX": "", "ENGINE_AGY": "",
-    "MIN_CHARS": "80", "TIMEOUT": "60", "HISTORY_TURNS": "4", "GUIDANCE_DAYS": "7", "LORE": "on",
+    "MIN_CHARS": "40", "TIMEOUT": "60", "HISTORY_TURNS": "4", "GUIDANCE_DAYS": "7", "LORE": "on",
 }
 
 
@@ -54,27 +54,37 @@ def switch(host, on):
 
 
 @contextmanager
-def locked(name, wait=True):
-    """Yield True while holding the lock, False if it is taken and wait is False."""
+def locked(name, wait=2.0):
+    """Yield True while holding the lock, or False if it stays taken for `wait` seconds."""
     with open(ensure_home() / name, "a") as f:
-        if fcntl:
+        deadline, mine = time.monotonic() + wait, fcntl is None
+        while not mine:
             try:
-                fcntl.flock(f, fcntl.LOCK_EX | (0 if wait else fcntl.LOCK_NB))
-            except BlockingIOError:
-                yield False
-                return
-        yield True
+                fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                mine = True
+            except OSError:
+                if time.monotonic() >= deadline:
+                    break
+                time.sleep(0.02)
+        yield mine
 
 
 def append(name, row):
     row = {"ts": time.strftime("%Y-%m-%dT%H:%M:%S%z"), **row}
     with locked(".log.lock"), open(home() / name, "a", encoding="utf-8") as f:
+        os.chmod(home() / name, 0o600)
         f.write(json.dumps(row, ensure_ascii=False) + "\n")
 
 
 def rows(name, last=None):
     try:
-        lines = (home() / name).read_text("utf-8").splitlines()
+        lines = (home() / name).read_text("utf-8", "replace").split("\n")
     except OSError:
         return []
-    return [json.loads(x) for x in (lines[-last:] if last else lines)]
+    found = []
+    for line in lines:
+        try:
+            found.append(json.loads(line))
+        except ValueError:
+            continue  # a blank or half-written line must not stop the forge
+    return found if last is None else found[len(found) - min(last, len(found)):]

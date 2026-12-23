@@ -1,13 +1,11 @@
 """Decide whether a person typed the prompt a hook just received.
 
-No CLI says so. Observed on Claude Code 2.1.357, Codex 0.179 and agy 1.6.2:
+No CLI says so. Observed on Claude Code 2.1.357, Codex 0.179 and agy 1.6.3:
 Claude labels an agent's message "typed / human", and a first task given on the
-command line reaches all three hooks with no tag at all. So three independent
-signals are combined, and any one of them is enough to leave the prompt alone:
-
-1. a machine tag in the text (Herdr, teammates, notifications, ...),
-2. a headless or programmatic run,
-3. the prompt being one of the CLI's own launch arguments, or a scheduled prompt.
+command line reaches all three hooks with no tag at all. So a prompt is treated
+as typed only when it came through an interactive window AND nothing marks it as
+a machine's: a tag in the text, a launch argument, or a schedule. Whatever cannot
+be shown to come from such a window is left alone.
 """
 import json
 import os
@@ -18,12 +16,12 @@ import subprocess
 _OPENING = re.compile(
     r"\s*(?:<(?:task-notification|teammate-message|cross-session-message|agent-message|"
     r"channel|ticks?|scheduled-task|system-|command-|local-command|environment_context)"
-    r"|\[SYSTEM NOTIFICATION|\[Request interrupted|Another Claude session\b|Caveat:"
+    r"|\[SYSTEM NOTIFICATION|\[Request interrupted|Another Claude session sent\b|Caveat: The messages below"
     r"|This session is being continued)"
 )
-# Herdr tags count at the start of ANY line: Claude wraps a long Herdr message
-# in <pasted_content>, and a message can land behind an unfinished draft.
-_HERDR = re.compile(r"^[ \t]*<hc(?:\s[^>\n]*)?>", re.M)
+# A Herdr message counts wherever it sits: Claude wraps long ones in
+# <pasted_content>, and Herdr can append one to a half-typed draft ("han<hc ...").
+_HERDR = re.compile(r"<hc(?:\s+from=\"[^\"\n]*\"[^>\n]*)?>.*?</hc>|^\s*<hc[\s>]|<hc\s+from=\"[^\"\n]*\"[^>\n]*>", re.S)
 
 _HOST_NAMES = {"claude": ("claude",), "codex": ("codex",), "agy": ("agy", "antigravity")}
 _PRINT_FLAGS = {
@@ -114,20 +112,21 @@ def in_arguments(prompt, argv):
     return len(want) >= 20 and want in _squash(" ".join(argv[1:]))
 
 
-def _headless(host, proc, env, source):
+def _interactive(host, proc, env, source):
+    """None when an interactive window is behind this prompt, else what is."""
     if host == "claude" and (env.get("CLAUDE_CODE_ENTRYPOINT", "").startswith("sdk")
                              or env.get("CLAUDE_CODE_SESSION_ATTENDED") == "0"):
-        return True
-    if source == "exec":  # Codex records how the session was started
-        return True
+        return "headless"
     if not proc:
-        return False
+        return "unverified"
     args = proc["argv"][1:]
+    if host == "codex" and "app-server" in args:
+        # Windows share one background server; Codex records who opened the session.
+        return None if source == "cli" else "headless" if source == "exec" else "unverified"
     flag = _PRINT_FLAGS.get(host)
-    if flag and any(flag.match(a) for a in args):
-        return True
-    return any(a in _HEADLESS_COMMANDS[host] for a in args[:1]) or (
-        host == "codex" and not proc["tty"] and "exec" in args)
+    if any(a in _HEADLESS_COMMANDS[host] or (flag and flag.match(a)) for a in args):
+        return "headless"
+    return None if proc["tty"] else "unverified"
 
 
 def scheduled(prompt, transcript, cwd):
@@ -162,13 +161,11 @@ def machine_reason(host, prompt, *, payload, env, transcript=(), source=None, pr
     tag = machine_tag(prompt)
     if tag:
         return f"tag:{tag}"
-    if _headless(host, proc, env, source):
-        return "headless"
-    if proc and in_arguments(prompt, proc["argv"]):
-        return "launch-argument"
-    if (proc is None or not proc["tty"]) and any(
-            in_arguments(prompt, argv) for argv in _other_host_processes(host)):
-        # The hook runs in a shared server; the window that was launched is elsewhere.
+    machine = _interactive(host, proc, env, source)
+    if machine:
+        return machine
+    if in_arguments(prompt, proc["argv"]) or (not proc["tty"] and any(
+            in_arguments(prompt, argv) for argv in _other_host_processes(host))):
         return "launch-argument"
     if host == "claude" and scheduled(prompt, transcript, payload.get("cwd")):
         return "scheduled"

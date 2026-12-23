@@ -13,19 +13,24 @@ KEYS = {"disposition", "rewrite_warrant", "tasks", "requirements", "dropped",
 
 _ANCHORS = re.compile("|".join((
     r"https?://[^\s<>\"'`)\]]+",
-    r"--[A-Za-z0-9][A-Za-z0-9-]+",
+    r"--[A-Za-z0-9][A-Za-z0-9-]*(?:=[^\s,;\"'`)]+)?",
     r"(?:\.\.?|~)/[A-Za-z0-9_./~-]+",
     r"/[A-Za-z0-9_.~-]+/[A-Za-z0-9_./~-]+",
+    r"(?<![\w/.~-])/[A-Za-z0-9_.~-]{2,}",
     r"[A-Za-z0-9_.~-]+/[A-Za-z0-9_./~-]*\.[A-Za-z0-9_~-]+",
     r"v?[0-9]+(?:\.[0-9]+)+",
     r"[A-Za-z0-9_-]+\.[a-z][A-Za-z]{1,6}\b",
     r"[A-Za-z0-9]+(?:_[A-Za-z0-9]+)+",
     r"\b[a-z][a-z0-9]*(?:[A-Z][A-Za-z0-9]*)+",
     r"\b[A-Z][a-z0-9]+(?:[A-Z][A-Za-z0-9]*)+",
-    r"(?<![\w.])[0-9]{2,}(?![\w.]*[0-9])",
+    r"(?<![\w.])[0-9]+(?:[.:][0-9]+|,[0-9]{3})*",
 )))
 # Short inline literals are the operator's exact words; protect what is inside.
-_LITERALS = re.compile(r"`([^`\n]{1,120})`|\"([^\"\n]{1,120})\"|«\s*([^»\n]{1,120}?)\s*»|“([^”\n]{1,120})”")
+_LITERALS = re.compile(r"`([^`\n]{1,120})`|\"([^\"\n]{1,120})\"|«\s*([^»\n]{1,120}?)\s*»|“([^”\n]{1,120})”"
+                       r"|(?<!\w)'([^'\n]{1,120})'(?!\w)")
+_CORRECTION = re.compile(
+    r"\b(?:no|nah|nope|non|wait|actually|scratch|rather|instead|sorry|pardon|i mean|make (?:it|that)|correction|oops|hold on"
+    r"|attends?|en fait|plut[oô]t|enfin|finalement|je veux dire|laisse tomber|oublie|not that)\b", re.I)
 _NEGATION = re.compile(
     r"\b(?:not|never|without|avoid|nothing|none|neither|nor|cannot|\w+n['’]t|ne|pas|sans|jamais"
     r"|aucune?|rien|ni|interdit|évite[rz]?)\b|\bn['’]", re.I)
@@ -46,6 +51,21 @@ def ceiling(original, mode):
     """Room to restate, never room to pad. Tied to the original alone."""
     n = 2 * len(original) + 1500
     return min(n, 9000) if mode == "human" else n
+
+
+def _spans(token, text):
+    """Where a token stands on its own: 50 is in "50ms" but not in 500, /dev/null not in /dev/nullish."""
+    def edge(c, digit, word):
+        return digit if c.isdigit() else word if c.isalnum() else ""
+    left = edge(token[0], r"(?<!\d)(?<!\d[.:])", r"(?<!\w)")
+    right = edge(token[-1], r"(?!\d|[.:]\d|,\d{3})", r"(?!\w)")
+    return [m.span() for m in re.finditer(left + re.escape(token) + right, text)]
+
+
+def _takes_back(quote, text):
+    """A correction shows: a word such as "no wait" sits in or right beside the span."""
+    i = text.find(quote)
+    return bool(_CORRECTION.search(text[max(0, i - 30):i + len(quote) + 30]))
 
 
 def _strings(value):
@@ -87,6 +107,7 @@ def check(out, original, mode="human", cleaned=None):
             raise Rejected("pass_through must use rewrite_warrant none")
         if brief.strip() and brief.strip() != original.strip():
             raise Rejected("pass_through changed optimized_prompt")
+        out.update(tasks=[], requirements=[], dropped=[])  # nothing was used, so claim nothing
         return "pass_through"
     if warrant == "none":
         raise Rejected("rewrite used rewrite_warrant none")
@@ -107,13 +128,17 @@ def check(out, original, mode="human", cleaned=None):
     if any(len(q) > 300 for q in drops) or sum(map(len, drops)) > max(80, 0.4 * len(original)):
         raise Rejected("too much of the original was dropped")
 
-    for token in anchors(cleaned):
-        if token not in brief and not any(token in q for q in drops):
-            raise Rejected(f"content token dropped without accounting: {token}")
+    for d in out["dropped"]:
+        if d["reason"] == "self_correction" and not _takes_back(d["source_quote"], original):
+            raise Rejected("a span was called corrected, but nothing in the prompt corrects it")
 
     kept = cleaned
-    for quote in drops:
-        kept = kept.replace(quote, " ")
-    if _NEGATION.search(kept) and not _NEGATION.search(brief):
-        raise Rejected("a prohibition in the original has no counterpart in the rewrite")
+    for d in out["dropped"]:
+        if d["reason"] != "duplicate":  # a duplicate must still be there once
+            kept = kept.replace(d["source_quote"], " ", 1)
+    for token in anchors(kept):
+        if not _spans(token, brief):
+            raise Rejected(f"content token dropped without accounting: {token}")
+    if len(_NEGATION.findall(brief)) < len(_NEGATION.findall(kept)):
+        raise Rejected("a prohibition or negation in the original is missing from the rewrite")
     return "rewrite"
