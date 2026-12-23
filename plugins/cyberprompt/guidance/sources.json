@@ -1,0 +1,23 @@
+{
+  "claude": {
+    "pages": ["https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md"],
+    "index": "https://platform.claude.com/llms.txt",
+    "discover": "https://platform\\.claude\\.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-(?P<line>fable|opus|sonnet)-(?P<version>[0-9-]+)\\.md",
+    "keep": 1,
+    "hosts": ["platform.claude.com"]
+  },
+  "gpt": {
+    "pages": ["https://developers.openai.com/api/docs/guides/latest-model.md"],
+    "index": "https://developers.openai.com/api/docs/llms.txt",
+    "discover": "https://developers\\.openai\\.com/api/docs/guides/latest-model/gpt-(?P<version>[0-9.]+)(?P<line>)(?:-[a-z]+)?\\.md",
+    "keep": 3,
+    "hosts": ["developers.openai.com"]
+  },
+  "gemini": {
+    "pages": ["https://aistudio.google.com/docs/prompting-strategies.md"],
+    "index": "https://ai.google.dev/gemini-api/docs/llms.txt",
+    "discover": "https://aistudio\\.google\\.com/docs/whats-new-gemini-(?P<version>[0-9.]+)-(?P<line>neon|carbon|hydrogen|argon)\\.md",
+    "keep": 1,
+    "hosts": ["aistudio.google.com", "ai.google.dev"]
+  }
+}

@@ -1,0 +1,177 @@
+{
+ "family": "gemini",
+ "captured": "2026-12-22T22:54:58-0500",
+ "digest": "0d622664eacc8d07dc2612904a76f9755903fc4dbf1c44bc5d97e0745f03a4c5",
+ "engine": "claude/claude-sonnet-5-6/medium",
+ "sources": [
+  "https://aistudio.google.com/docs/prompting-strategies.md",
+  "https://aistudio.google.com/docs/whats-new-gemini-4-neon.md",
+  "https://aistudio.google.com/docs/whats-new-gemini-4-carbon.md",
+  "https://aistudio.google.com/docs/whats-new-gemini-4-hydrogen.md",
+  "https://aistudio.google.com/docs/whats-new-gemini-4-argon.md"
+ ],
+ "rules": [
+  {
+   "applies_to": "all",
+   "rule": "State the goal clearly, directly and concisely, and cut unnecessary or overly persuasive language.",
+   "source_quote": "**Be precise and direct:** State your goal clearly and concisely. Avoid\n    unnecessary or overly persuasive language.",
+   "source_url": "https://aistudio.google.com/docs/prompting-strategies.md"
+  },
+  {
+   "applies_to": "all",
+   "rule": "Separate the parts of a prompt with clear delimiters, either XML-style tags or Markdown headings, and use one format consistently within the prompt.",
+   "source_quote": "XML-style tags (e.g., `<context>`, `<task>`) or\n    Markdown headings are effective. Choose one format and use it consistently\n    within a single prompt.",
+   "source_url": "https://aistudio.google.com/docs/prompting-strategies.md"
+  },
+  {
+   "applies_to": "all",
+   "rule": "Put essential behavioral constraints, the role definition and output format requirements in the system instruction or at the very beginning of the user prompt.",
+   "source_quote": "**Prioritize critical instructions:** Place essential behavioral\n    constraints, role definitions (persona), and output format requirements in\n    the System Instruction or at the very beginning of the user prompt.",
+   "source_url": "https://aistudio.google.com/docs/prompting-strategies.md"
+  },
+  {
+   "applies_to": "all",
+   "rule": "With large documents or code, supply all the context first and place your specific instructions or questions at the very end.",
+   "source_quote": "**Structure for long contexts:** When providing large amounts of context\n    (e.g., documents, code), supply all the context first. Place your specific\n    instructions or questions at the very *end* of the prompt.",
+   "source_url": "https://aistudio.google.com/docs/prompting-strategies.md"
+  },
+  {
+   "applies_to": "all",
+   "rule": "After a large block of data, bridge to your query with a clear transition phrase such as \"Based on the information above...\".",
+   "source_quote": "**Anchor context:** After a large block of data, use a clear transition\n    phrase to bridge the context and your query, such as \"Based on the\n    information above...\"",
+   "source_url": "https://aistudio.google.com/docs/prompting-strategies.md"
+  },
+  {
+   "applies_to": "all",
+   "rule": "Ask explicitly for a detailed or conversational answer when you need one, because by default the models answer directly and efficiently.",
+   "source_quote": "By default, Gemini 3 models provide direct and\n    efficient answers. If you need a more conversational or detailed response,\n    you must explicitly request it in your instructions.",
+   "source_url": "https://aistudio.google.com/docs/prompting-strategies.md"
+  },
+  {
+   "applies_to": "all",
+   "rule": "Explicitly define any ambiguous terms or parameters in the prompt.",
+   "source_quote": "**Define parameters:** Explicitly explain any ambiguous terms or parameters.",
+   "source_url": "https://aistudio.google.com/docs/prompting-strategies.md"
+  },
+  {
+   "applies_to": "all",
+   "rule": "Include the information the model needs to solve the problem instead of assuming it already has it; without it, answers can be generic.",
+   "source_quote": "You can include instructions and information in a prompt that the model needs\nto solve a problem, instead of assuming that the model has all of the required\ninformation.",
+   "source_url": "https://aistudio.google.com/docs/prompting-strategies.md"
+  },
+  {
+   "applies_to": "all",
+   "rule": "State constraints on how to read the prompt and how to respond, including what to do, what not to do and limits such as length.",
+   "source_quote": "Specify any constraints on reading the prompt or generating a response. You can\ntell the model what to do and not to do.",
+   "source_url": "https://aistudio.google.com/docs/prompting-strategies.md"
+  },
+  {
+   "applies_to": "all",
+   "rule": "Include a few specific and varied examples to steer format, phrasing and scope; prompts without examples are likely to be less effective.",
+   "source_quote": "We recommend to always include few-shot examples in your prompts. Prompts\nwithout few-shot examples are likely to be less effective.",
+   "source_url": "https://aistudio.google.com/docs/prompting-strategies.md"
+  },
+  {
+   "applies_to": "all",
+   "rule": "Do not pile on examples, because with too many the model may overfit its responses to them.",
+   "source_quote": "At the same time, if you include too many examples,\nthe model may start to [overfit](https://developers.google.com/machine-learning/glossary#overfitting)\nthe response to the examples.",
+   "source_url": "https://aistudio.google.com/docs/prompting-strategies.md"
+  },
+  {
+   "applies_to": "all",
+   "rule": "Keep structure and formatting identical across examples, including XML tags, whitespace, newlines and splitters, to avoid undesired output formats.",
+   "source_quote": "Make sure that the structure and formatting of few-shot examples are the same to\navoid responses with undesired formats.",
+   "source_url": "https://aistudio.google.com/docs/prompting-strategies.md"
+  },
+  {
+   "applies_to": "all",
+   "rule": "To force a particular output format, end the prompt with the start of the desired output and let the model complete the pattern.",
+   "source_quote": "To get the model to return an outline in a specific format, you\ncan add text that represents the start of the outline and let the model complete\nit based on the pattern that you initiated.",
+   "source_url": "https://aistudio.google.com/docs/prompting-strategies.md"
+  },
+  {
+   "applies_to": "all",
+   "rule": "Do not ask the model to outline or spell out its reasoning steps in the response; it already thinks internally, so this is generally unnecessary.",
+   "source_quote": "As such, it's generally not necessary to have\nthe model outline, plan, or detail reasoning steps in the returned response\nitself.",
+   "source_url": "https://aistudio.google.com/docs/prompting-strategies.md"
+  },
+  {
+   "applies_to": "all",
+   "rule": "For problems needing heavy reasoning, add a simple request such as \"Think very hard before answering\", accepting the extra thinking tokens.",
+   "source_quote": "For problems that require heavy reasoning, simple requests like \"Think\nvery hard before answering\" can improve performance, though at the cost of\nextra thinking tokens.",
+   "source_url": "https://aistudio.google.com/docs/prompting-strategies.md"
+  },
+  {
+   "applies_to": "all",
+   "rule": "In agent prompts, say when the model may make assumptions and when it must pause to ask the user for clarification or permission.",
+   "source_quote": "**Ambiguity and permission handling:** Defines when the model is permitted to make assumptions versus when it must pause execution to ask the user for clarification or permission.",
+   "source_url": "https://aistudio.google.com/docs/prompting-strategies.md"
+  },
+  {
+   "applies_to": "all",
+   "rule": "In agent prompts, distinguish low-risk exploratory actions such as reads from high-risk state changes such as writes.",
+   "source_quote": "**Risk Assessment:** The logic for evaluating consequences. Explicitly distinguishes between low-risk exploratory actions (reads) and high-risk state changes (writes).",
+   "source_url": "https://aistudio.google.com/docs/prompting-strategies.md"
+  },
+  {
+   "applies_to": "all",
+   "rule": "Set how persistently an agent should recover from errors, weighing higher success rates against the risk of loops and token cost.",
+   "source_quote": "**Persistence and Recovery:** The degree to which the model attempts to self-correct errors. High persistence increases success rates but risks higher token costs or loops.",
+   "source_url": "https://aistudio.google.com/docs/prompting-strategies.md"
+  },
+  {
+   "applies_to": "all",
+   "rule": "Tell an agent to retry transient errors only up to any stated limit, and to change strategy or arguments on other errors rather than repeat the same failed call.",
+   "source_quote": "If such a limit is hit, you *must* stop. On *other* errors, you must change your strategy or arguments, not repeat the same failed call.",
+   "source_url": "https://aistudio.google.com/docs/prompting-strategies.md"
+  },
+  {
+   "applies_to": "all",
+   "rule": "State how much an agent should say alongside tool calls, including whether it explains its actions or stays silent while executing.",
+   "source_quote": "**Verbosity:** Controls the volume of text generated alongside tool calls. This determines if the model explains its actions to the user or remains silent during execution.",
+   "source_url": "https://aistudio.google.com/docs/prompting-strategies.md"
+  },
+  {
+   "applies_to": "neon",
+   "rule": "Do not ask in the system instruction for raw-text JSON tool calls with no declared tools, which can return MALFORMED_FUNCTION_CALL; declare tools natively or use structured outputs.",
+   "source_quote": "Do not prompt the model via system instructions to emit custom raw-text JSON tool calls with zero declared tools, which can return `MALFORMED_FUNCTION_CALL`.",
+   "source_url": "https://aistudio.google.com/docs/whats-new-gemini-4-neon.md"
+  },
+  {
+   "applies_to": "hydrogen",
+   "rule": "Do not ask in the system instruction for raw-text JSON tool calls with no declared tools, which can return MALFORMED_FUNCTION_CALL; declare tools natively or use structured outputs.",
+   "source_quote": "Do not prompt the model via system instructions to emit custom raw-text JSON tool calls with zero declared tools, which can return `MALFORMED_FUNCTION_CALL`.",
+   "source_url": "https://aistudio.google.com/docs/whats-new-gemini-4-hydrogen.md"
+  },
+  {
+   "applies_to": "all",
+   "rule": "For complex use cases, split the work into simpler prompts, such as a chain where each sequential step's output feeds the next.",
+   "source_quote": "**Chain prompts:** For complex tasks that involve multiple sequential steps,\n   make each step a prompt and chain the prompts together in a sequence.",
+   "source_url": "https://aistudio.google.com/docs/prompting-strategies.md"
+  },
+  {
+   "applies_to": "flash",
+   "rule": "For time-sensitive queries, tell the model in the system instruction to use the provided current date when writing search queries, and state the current year.",
+   "source_quote": "**Current day accuracy:** Add the following clause to the system\n    instructions to help the model pay attention to the current day being in\n    2026:",
+   "source_url": "https://aistudio.google.com/docs/prompting-strategies.md"
+  },
+  {
+   "applies_to": "flash",
+   "rule": "State the model's knowledge cutoff date in the system instruction so the model is aware of it.",
+   "source_quote": "**Knowledge cutoff accuracy:** Add the following clause to the system\n    instructions to make the model aware of its knowledge cutoff:",
+   "source_url": "https://aistudio.google.com/docs/prompting-strategies.md"
+  },
+  {
+   "applies_to": "flash",
+   "rule": "For grounded answers, say in the system instruction to rely only on facts in the provided context and to state when the answer is not there.",
+   "source_quote": "**Grounding performance:** Add the following clause to the system\n    instructions (with edits where appropriate) to improve the model's ability\n    to ground responses in provided context:",
+   "source_url": "https://aistudio.google.com/docs/prompting-strategies.md"
+  },
+  {
+   "applies_to": "all",
+   "rule": "When results miss the mark, iterate: rephrase, reorder the prompt content, or recast the task as an analogous one such as multiple choice.",
+   "source_quote": "**Switch to an analogous task:** If you can't get the model to follow your\n    instructions for a task, try giving it instructions for an analogous task\n    that achieves the same result.",
+   "source_url": "https://aistudio.google.com/docs/prompting-strategies.md"
+  }
+ ]
+}

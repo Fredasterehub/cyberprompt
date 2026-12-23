@@ -1,38 +1,19 @@
 {
   "name": "cyberprompt",
   "version": "0.1.0",
-  "description": "Intent-preserving prompt optimization for Codex CLI, with a deterministic UserPromptSubmit gate, a GPT-5.6 Sol forge, audit logs, one-turn bypass, and instant on/off control.",
-  "author": {
-    "name": "Fredastere",
-    "url": "https://github.com/Fredasterehub"
-  },
+  "description": "Experimental. Forges the rough prompts you type into clear ones, and lets agents tune a brief for any Claude, GPT or Gemini model. Messages from other agents pass through untouched.",
+  "author": {"name": "Fredastere", "url": "https://github.com/Fredasterehub"},
   "homepage": "https://fredasterehub.github.io/cyberprompt/",
   "repository": "https://github.com/Fredasterehub/cyberprompt",
   "license": "MIT",
-  "keywords": [
-    "prompt-optimization",
-    "codex",
-    "gpt-5.6-sol",
-    "hooks",
-    "user-prompt-submit"
-  ],
+  "keywords": ["prompt-optimization", "hooks", "user-prompt-submit", "agents"],
   "skills": "./skills/",
+  "hooks": "./hooks/codex.json",
   "interface": {
-    "displayName": "CYBERPROMPT for Codex",
-    "shortDescription": "Intent-preserving prompt forge for Codex",
-    "longDescription": "Intercepts operator prompts in Codex CLI, applies a GPT-5.6 Sol normalization pass, rejects unproven or lossy rewrites with deterministic gates, and injects only a source-traceable advisory while the original remains authoritative.",
+    "displayName": "CYBERPROMPT",
+    "shortDescription": "A prompt forge for people and agents",
+    "longDescription": "Repairs what gets lost between your head and the keyboard: corrections, buried conditions, dictation damage and unnamed references. Your original prompt always stays authoritative, and checks reject a rewrite that loses a name, number, path or quote. Experimental: the checks do not prove that meaning is preserved.",
     "developerName": "Fredastere",
-    "category": "Developer Tools",
-    "capabilities": [
-      "Interactive",
-      "Hooks"
-    ],
-    "websiteURL": "https://fredasterehub.github.io/cyberprompt/",
-    "defaultPrompt": [
-      "Use $cyberprompt:cyberprompt to turn CYBERPROMPT on.",
-      "Use $cyberprompt:cyberprompt to show CYBERPROMPT status.",
-      "Use $cyberprompt:gpt-5-6-sol to improve this prompt."
-    ],
-    "brandColor": "#FCEE0A"
+    "category": "Productivity"
   }
 }

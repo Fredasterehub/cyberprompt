@@ -1,0 +1,8 @@
+{
+  "description": "CYBERPROMPT: forges prompts a person typed. Any failure leaves the prompt as it was. Trust this hook with /hooks, then run: cyberprompt on codex",
+  "hooks": {
+    "UserPromptSubmit": [
+      {"hooks": [{"type": "command", "command": "python3 \"${PLUGIN_ROOT}/bin/cyberprompt\" hook codex", "timeout": 90, "statusMessage": "Forging prompt", "additionalContextLimit": 5000}]}
+    ]
+  }
+}

@@ -1,18 +1,8 @@
 {
-  "description": "CYBERPROMPT for Codex — fail-open advisory prompt normalization. Enable per user with the cyberprompt skill, then review and trust this hook with /hooks.",
+  "description": "CYBERPROMPT: forges prompts a person typed. Any failure leaves the prompt as it was. Off until you run: cyberprompt on",
   "hooks": {
     "UserPromptSubmit": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "bash \"${PLUGIN_ROOT}/hooks/cyberprompt.sh\"",
-            "timeout": 200,
-            "statusMessage": "Running CYBERPROMPT",
-            "additionalContextLimit": 5000
-          }
-        ]
-      }
+      {"hooks": [{"type": "command", "command": "python3", "args": ["${CLAUDE_PLUGIN_ROOT}/bin/cyberprompt", "hook", "claude"], "timeout": 90}]}
     ]
   }
 }

@@ -1,0 +1,11 @@
+{
+  "name": "cyberprompt",
+  "version": "0.1.0",
+  "description": "Forges the rough prompts you type into clear ones, and lets agents tune a brief for any Claude, GPT or Gemini model.",
+  "author": {
+    "name": "Fredastere",
+    "url": "https://github.com/Fredasterehub"
+  },
+  "homepage": "https://fredasterehub.github.io/cyberprompt/",
+  "repository": "https://github.com/Fredasterehub/cyberprompt"
+}

@@ -1,0 +1,157 @@
+{
+ "family": "gpt",
+ "captured": "2026-12-22T22:55:58-0500",
+ "digest": "2d4b0d6a91d4336625e2973048679342b3f078889bcb2f687b788d6e5c754187",
+ "engine": "claude/claude-sonnet-5-6/medium",
+ "sources": [
+  "https://developers.openai.com/api/docs/guides/latest-model.md",
+  "https://developers.openai.com/api/docs/guides/latest-model/gpt-6.2-astra.md",
+  "https://developers.openai.com/api/docs/guides/latest-model/gpt-6-astra.md"
+ ],
+ "rules": [
+  {
+   "applies_to": "all",
+   "rule": "For unsupervised work, state the outcome to complete and which decisions need the user's input.",
+   "source_quote": "For work that can proceed without supervision, specify the outcome the model should complete and which decisions need the user’s input.",
+   "source_url": "https://developers.openai.com/api/docs/guides/latest-model/gpt-6.2-astra.md"
+  },
+  {
+   "applies_to": "all",
+   "rule": "To prevent early stops, tell the model to take authorized next steps itself instead of ending with a plan, suggestion or handoff while the task is incomplete.",
+   "source_quote": "Avoid stopping to end the turn while the task is incomplete or if there is an authorized next step you can take, and instead take the next steps within task scope to progress the user's request.",
+   "source_url": "https://developers.openai.com/api/docs/guides/latest-model/gpt-6.2-astra.md"
+  },
+  {
+   "applies_to": "all",
+   "rule": "Limit stops for clarification to major scope changes, real blockers, decisions only the user can make, and irreversible or destructive actions.",
+   "source_quote": "Only stop to clarify with the user if there is significant change in task scope, you are concretely blocked, have a decision that the user needs to resolve, or before irreversible or destructive actions.",
+   "source_url": "https://developers.openai.com/api/docs/guides/latest-model/gpt-6.2-astra.md"
+  },
+  {
+   "applies_to": "all",
+   "rule": "Let the model make reasonable, reversible assumptions when a detail is unclear, state them, and keep working.",
+   "source_quote": "Make reasonable, reversible assumptions to carry work forward and state them if it progresses the task within scope.",
+   "source_url": "https://developers.openai.com/api/docs/guides/latest-model/gpt-6.2-astra.md"
+  },
+  {
+   "applies_to": "astra",
+   "rule": "Say that requests like \"can you...\" or \"help me...\" mean do the work, because the model may otherwise stop to ask when intent is unclear.",
+   "source_quote": "When the user's prompt indicates a request for action, such as \"can you...\", \"I want to...\", \"help me...\" and similar expressions, treat these as instructions to do the work and take action.",
+   "source_url": "https://developers.openai.com/api/docs/guides/latest-model/gpt-6-astra.md"
+  },
+  {
+   "applies_to": "all",
+   "rule": "Ask for approval only after the authorized work has produced a concrete, reviewable result, so questions don't block the task early.",
+   "source_quote": "Prompt the model to ask for approval only after preparing a concrete, reviewable result. This avoids blocking the task before the model has done the work it can, and often leads to quicker task completion.",
+   "source_url": "https://developers.openai.com/api/docs/guides/latest-model/gpt-6-astra.md"
+  },
+  {
+   "applies_to": "astra",
+   "rule": "Audit skills, AGENTS.md and other files the model can read for instructions that could steer it, since it can be more sensitive to them.",
+   "source_quote": "It can be more sensitive to instructions contained in skills and other files, such as `AGENTS.md`. We **strongly recommend** auditing skills and other files accessible to your model for instructions that could influence its behavior.",
+   "source_url": "https://developers.openai.com/api/docs/guides/latest-model/gpt-6-astra.md"
+  },
+  {
+   "applies_to": "all",
+   "rule": "State which wins when user instructions and skills or other guidance files conflict; unclear or conflicting guidance can make the model pause and block work early.",
+   "source_quote": "For example, unclear or conflicting guidance in a skill file may cause the model to pause and block work early. Make the priority of user instructions and skills explicit.",
+   "source_url": "https://developers.openai.com/api/docs/guides/latest-model/gpt-6-astra.md"
+  },
+  {
+   "applies_to": "all",
+   "rule": "When editing an existing prompt, try removing broad formatting, coding-style and frontend-design instructions one at a time, keeping the conventions and output formats your application relies on.",
+   "source_quote": "Start with your existing prompt. Try removing broad instructions about formatting, coding style, and frontend design one at a time.",
+   "source_url": "https://developers.openai.com/api/docs/guides/latest-model.md"
+  },
+  {
+   "applies_to": "astra",
+   "rule": "Revisit old \"be concise\" instructions, because the model's writing already tends to be more concise and direct by default.",
+   "source_quote": "The model’s writing tends to be more concise and direct by default. When migrating, revisit instructions like “be concise” in your system prompt.",
+   "source_url": "https://developers.openai.com/api/docs/guides/latest-model/gpt-6.2-astra.md"
+  },
+  {
+   "applies_to": "all",
+   "rule": "For unattended tasks, define how to verify the result, allow different approaches, and require a check with the user before substituting a different result.",
+   "source_quote": "For tasks that run without supervision, define how to verify the result and give the model room to try different approaches. Ask it to check with the user before substituting a different result.",
+   "source_url": "https://developers.openai.com/api/docs/guides/latest-model.md"
+  },
+  {
+   "applies_to": "all",
+   "rule": "Tell the model that if a blocker affects only part of a task, it should finish the rest and explain what it couldn't complete and why.",
+   "source_quote": "If a blocker affects only part of the task, have the model finish the rest and explain what it couldn’t complete and why.",
+   "source_url": "https://developers.openai.com/api/docs/guides/latest-model.md"
+  },
+  {
+   "applies_to": "astra",
+   "rule": "Calibrate testing to the size of the change, because the model's thorough testing can exceed what small tasks require.",
+   "source_quote": "For coding tasks, the model tends to be thorough in testing before considering a task complete. For smaller tasks, this can result in broader tests than the task requires.",
+   "source_url": "https://developers.openai.com/api/docs/guides/latest-model/gpt-6-astra.md"
+  },
+  {
+   "applies_to": "all",
+   "rule": "To curb over-verification, say to broaden or repeat tests only when new changes, failures or unresolved concerns justify it.",
+   "source_quote": "Run tests appropriate to the change and complete required checks. Once those pass, broaden or repeat testing only when new changes, failures, or unresolved concerns justify it; otherwise, continue toward completing the task.",
+   "source_url": "https://developers.openai.com/api/docs/guides/latest-model/gpt-6-astra.md"
+  },
+  {
+   "applies_to": "astra",
+   "rule": "Specify the writing style and structure you need, since the model tends toward detailed, formatted responses and recurring phrases.",
+   "source_quote": "The model tends toward detailed, formatted responses and may use recurring phrases across sessions. Specify the writing style and structure your application needs.",
+   "source_url": "https://developers.openai.com/api/docs/guides/latest-model/gpt-6-astra.md"
+  },
+  {
+   "applies_to": "all",
+   "rule": "If you want less formatting, ask for prose paragraphs and say when lists are justified.",
+   "source_quote": "Default to using clear, concise paragraphs, each developing one main idea. Use lists only when the information is genuinely parallel, sequential, or easier to compare",
+   "source_url": "https://developers.openai.com/api/docs/guides/latest-model/gpt-6-astra.md"
+  },
+  {
+   "applies_to": "all",
+   "rule": "To cut stock phrasing, name the specific words and constructions to avoid.",
+   "source_quote": "Avoid using slop words or phrases like \"Bottom Line:\" in conclusions, \"delve,\" \"foster,\" \"leverage,\" \"it's worth noting,\" \"importantly,\"",
+   "source_url": "https://developers.openai.com/api/docs/guides/latest-model/gpt-6-astra.md"
+  },
+  {
+   "applies_to": "all",
+   "rule": "Require a self-contained final answer, because on long tasks the model can carry shorthand from its reasoning or other agents into it.",
+   "source_quote": "During longer tasks, the model can carry shorthand from its reasoning or from other agents into its final answer. Remind it to write a self-contained response that’s clear to someone who hasn’t followed the progress updates.",
+   "source_url": "https://developers.openai.com/api/docs/guides/latest-model/gpt-6.2-astra.md"
+  },
+  {
+   "applies_to": "all",
+   "rule": "When the model writes for others, give the audience and purpose, and say what to include and which internal notes to leave out.",
+   "source_quote": "When your application turns internal notes into a message, include the intended audience and purpose with the request.",
+   "source_url": "https://developers.openai.com/api/docs/guides/latest-model.md"
+  },
+  {
+   "applies_to": "all",
+   "rule": "Describe codebase conventions and behavior callers rely on, such as when to reuse logic, how narrowly to scope changes and when to add tests.",
+   "source_quote": "Describe the codebase’s conventions and any behavior that existing callers rely on. For example, specify when to reuse existing logic, how narrowly to scope a change",
+   "source_url": "https://developers.openai.com/api/docs/guides/latest-model/gpt-6.2-astra.md"
+  },
+  {
+   "applies_to": "astra",
+   "rule": "Say when and how much to use subagents for parallel work, because the model may delegate less often than your workflow needs.",
+   "source_quote": "The model may delegate less often than desired for your workflow. Specify when and how much it should use subagents for parallel work.",
+   "source_url": "https://developers.openai.com/api/docs/guides/latest-model/gpt-6-astra.md"
+  },
+  {
+   "applies_to": "all",
+   "rule": "If progress updates are shown, say how often to send them and what to report, such as an initial plan, key findings and changes of direction.",
+   "source_quote": "If your application displays progress updates, tell the model how often to send them and what to report.",
+   "source_url": "https://developers.openai.com/api/docs/guides/latest-model.md"
+  },
+  {
+   "applies_to": "all",
+   "rule": "Tell the model to judge pushback on its merits: defend sound reasoning, investigate when unsure, and admit specific mistakes.",
+   "source_quote": "When the user challenges your work, evaluate the feedback on its merits. If your reasoning still holds, defend it. If you’re unsure, investigate further.",
+   "source_url": "https://developers.openai.com/api/docs/guides/latest-model.md"
+  },
+  {
+   "applies_to": "all",
+   "rule": "If an interface needs a particular look, specify the kinds of images and the typography, including the typeface when it matters.",
+   "source_quote": "If the application depends on a specific visual style, describe it in the prompt. Specify the kinds of images it should use and the typography it should follow",
+   "source_url": "https://developers.openai.com/api/docs/guides/latest-model/gpt-6.2-astra.md"
+  }
+ ]
+}

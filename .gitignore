@@ -3,3 +3,4 @@ results/
 HANDOFF.md
 handoff-state.json
 .omc/
+__pycache__/

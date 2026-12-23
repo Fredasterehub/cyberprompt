@@ -1,0 +1,7 @@
+{
+  "cyberprompt": {
+    "PreInvocation": [
+      {"type": "command", "command": "python3 ./bin/cyberprompt hook agy", "timeout": 90}
+    ]
+  }
+}

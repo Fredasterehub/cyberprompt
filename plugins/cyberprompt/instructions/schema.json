@@ -1,0 +1,36 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["disposition", "rewrite_warrant", "tasks", "requirements", "dropped", "assumptions", "optimized_prompt"],
+  "properties": {
+    "disposition": {"type": "string", "enum": ["pass_through", "rewrite"]},
+    "rewrite_warrant": {
+      "type": "string",
+      "enum": ["referent_bound", "self_correction_discarded", "buried_constraint_hoisted", "dictation_cleanup", "ambiguity_restructured", "requests_untangled", "shaped_for_target", "none"]
+    },
+    "tasks": {"type": "array", "items": {"type": "string"}},
+    "requirements": {"type": "array", "items": {"type": "string"}},
+    "dropped": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["source_quote", "reason"],
+        "properties": {
+          "source_quote": {"type": "string"},
+          "reason": {"type": "string", "enum": ["self_correction", "transcription_error", "duplicate", "counterproductive_for_target"]}
+        }
+      }
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["text", "confidence"],
+        "properties": {"text": {"type": "string"}, "confidence": {"type": "number"}}
+      }
+    },
+    "optimized_prompt": {"type": "string"}
+  }
+}
